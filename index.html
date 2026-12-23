@@ -135,6 +135,17 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
 #app.touch.joy #rpanel{left:auto;right:12px}#app.touch.joy #speed,#app.narrow.touch.joy #speed{bottom:20px}#app.land.touch.joy #speed{bottom:10px}#app.land.joy.touch #job{right:236px}
 #app.touch.joy #pmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,88vw)}#pmore button{min-height:64px;border-radius:14px;background:var(--deep);font-weight:700;font-size:13px;line-height:1.1;padding:6px 4px}#pmore svg{display:block;margin:0 auto 3px}#pmore .off{opacity:.55}#app.land #pmore button{min-height:52px}
 #app.touch.land #setbox .sw{min-height:40px;padding:3px 12px}#app.touch.land #setbox .go{grid-column:1/-1;min-height:40px}#app.touch.land #setbox .lang{height:40px}#app.touch.land #setbox{gap:6px 10px;padding:7px 14px}
+/* lying screens: the turn arrow sits in one line with the job at the very top, so the road stays free */
+#app.land #job{flex-direction:row;justify-content:center;gap:6px;top:8px;height:48px;align-items:stretch}#app.land #job>div:not(#nav){display:flex;flex-direction:column;justify-content:center;min-width:0;padding:2px 10px;font-size:13px;line-height:1.15}#app.land #jobt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#app.land #jobc{font-size:17px;line-height:1.1;white-space:nowrap}
+#app.land #nav{position:static;transform:none;flex-direction:row;gap:6px;flex:none;border-radius:12px;padding:0 10px 0 5px;background:rgba(43,10,28,.78)}#app.land #nav[hidden]{display:none}#app.land #navp{width:42px;height:42px;perspective:none}#app.land #nava{width:42px;height:42px;margin:0}#app.land #navt{background:none;padding:0;font-size:15px}#app.slim #navt{white-space:normal;width:74px;font-size:13px;line-height:1.1}
+/* driver's seat on a standing screen: a smaller arrow, clear of the windscreen */
+#app.cock:not(.land) #nav{transform:translateX(-50%) scale(.68);transform-origin:50% 0}#app.cock.land #speed{display:none}
+/* very low screens, such as a phone on its side with the browser bars showing */
+#app.short #lcol,#app.short #map{width:84px}#app.short #map{height:84px;border-width:3px}#app.short #area{display:none}#app.short #wxb{width:28px;height:28px}#app.short #job{left:102px;right:218px}#app.land.short #fix{left:104px;top:54px;min-height:38px}
+#app.short #stats{padding:3px 10px 5px;min-width:92px}#app.short #stats b{font-size:19px}#app.short #stats #pts{font-size:16px}#app.short #lvl{display:none}#app.short .bar{height:5px;margin-top:3px}#app.short #tools{right:112px}#app.short #tools button{width:42px;height:42px}#app.short.joy.touch #job{right:212px}
+#app.short.touch.joy #hornbtn{width:70px;height:70px;right:14px;bottom:14px}#app.short.touch.joy #radiobtn{width:50px;height:50px;right:96px;bottom:18px}#app.short #jbase{width:116px;height:116px;margin:-58px 0 0 -58px}#app.short #jknob{width:54px;height:54px;margin:-27px}#app.short #stick{height:62%}
+#app.land #navp,#app.land #nava{padding:0;background:none}
+#app.short #sheet{justify-content:safe center;padding:6px 12px 4px}#app.short #sheet .row,#app.short #sheet .lang,#app.short #sheet .mpair button{margin-bottom:4px}#app.short #sheet .row button{min-height:34px;padding:2px 4px;font-size:15px}#app.short #sheet .row small{display:none}#app.short #sheet .wx svg{display:inline-block;width:16px;height:16px;margin:0 3px 0 0;vertical-align:-3px}#app.short #sheet .lang{height:34px}#app.short #sheet .mbtn,#app.short #mflip{min-height:34px}#app.short #play{min-height:40px}#app.short #help{margin-top:4px;font-size:11px;line-height:1.1}#app.short #title h1{font-size:38px}
 #pause .alt{background:var(--deep);box-shadow:none;font-size:19px;min-height:48px}
 </style>
 <div id="hud" hidden>
@@ -294,11 +305,12 @@ Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:10,far
 const head=new T.SpotLight(0xffe2a8,900,85,.62,.6,1.7);head.visible=false;
 scene.add(sun,sun.target,hemi,head,head.target);
 let VW=1,VH=1,turned=false;                    // size of the playing area, whichever way it is turned
-function resize(){if(innerWidth>innerHeight)turned=false;VW=turned?innerHeight:innerWidth;VH=turned?innerWidth:innerHeight;app.classList.toggle('turned',turned);app.classList.toggle('land',VH<=500&&VW>=560);app.classList.toggle('narrow',VW<=430);app.style.setProperty('--vw',VW/100+'px');renderer.setPixelRatio(pr);renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}
+let LAND=false;
+function resize(){if(innerWidth>innerHeight)turned=false;VW=turned?innerHeight:innerWidth;VH=turned?innerWidth:innerHeight;app.classList.toggle('turned',turned);app.classList.toggle('land',LAND=VH<=500&&VW>=560);app.classList.toggle('short',LAND&&VH<=330);app.classList.toggle('slim',LAND&&VW<700);app.classList.toggle('narrow',VW<=430);app.style.setProperty('--vw',VW/100+'px');renderer.setPixelRatio(pr);renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}
 // Portrait/landscape button: real orientation lock where the browser allows it, otherwise the page turns itself
-async function flip(){if(turned){turned=false;resize();stickHome();return}
+async function flip(){if(turned){turned=false;resize();navHome();stickHome();return}
   if(innerWidth>innerHeight){try{screen.orientation.unlock();if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}if(innerWidth>innerHeight)toast(tx('turn'),2);return}
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape');resize()}catch(e){turned=true;resize();stickHome()}}
+  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape');resize()}catch(e){turned=true;resize();navHome();stickHome()}}
 addEventListener('resize',resize);resize();
 const solid=new T.MeshLambertMaterial({vertexColors:true}),worldMat=new T.MeshLambertMaterial({vertexColors:true}),glow=new T.MeshBasicMaterial({color:0x35506a});
 const paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.34,metalness:.12,envMapIntensity:.85});   // glossy vehicle paint that reflects the sky
@@ -1157,9 +1169,11 @@ const CHEV=30,chev=(()=>{const p=[],q=(a,b,c,d)=>p.push(...a,...b,...c,...a,...c
 function findPath(to){const n=near(P.x,P.z,true),e=to.e;if(n.e===e){G.path=[];return}let best=1e9;for(const [s,d0] of [[n.e.a,n.t],[n.e.b,n.e.L-n.t]])for(const [t,d1] of [[e.a,to.t],[e.b,e.L-to.t]]){const q=route(s,t),L=d0+q.len+d1;if(L<best&&q.path.length){best=L;G.path=q.path.map(i=>nodes[i])}}}
 // what the player wants to see; kept in this browser
 const SET={joy:true,arrow:true,road:true,pin:true,turn:true};try{Object.assign(SET,JSON.parse(localStorage.getItem('shahada-set')||'{}'))}catch(e){}
-function applySet(){app.classList.toggle('joy',!!SET.joy);stickHome();$('nav').hidden=!SET.arrow||!!G.ride;chev.visible=chev.visible&&SET.road;ring.visible=G.mode!=='menu'&&SET.pin&&!G.ride;for(const b of app.querySelectorAll('[data-set]'))b.setAttribute('aria-checked',String(!!SET[b.dataset.set]))}
+function navHome(){const n=$('nav'),p=LAND?$('job'):$('hud');if(n.parentNode!==p)LAND?p.prepend(n):p.insertBefore(n,$('toast'))}
+addEventListener('resize',navHome);
+function applySet(){navHome();app.classList.toggle('joy',!!SET.joy);stickHome();$('nav').hidden=!SET.arrow||!!G.ride;chev.visible=chev.visible&&SET.road;ring.visible=G.mode!=='menu'&&SET.pin&&!G.ride;for(const b of app.querySelectorAll('[data-set]'))b.setAttribute('aria-checked',String(!!SET[b.dataset.set]))}
 let navA=0,navT=0,navP=null;
-function turnArrow(dt){const h=!SET.arrow||!!G.ride;if($('nav').hidden!==h)$('nav').hidden=h;if(!navP||h)return;const c=cam.getWorldDirection(_v),rel=angDiff(Math.atan2(navP.x-P.x,navP.z-P.z),Math.atan2(c.x,c.z));navA+=angDiff(rel,navA)*(1-Math.exp(-9*dt));$('nava').style.transform=`rotateX(46deg) rotateZ(${(-navA*57.2958).toFixed(1)}deg)`}
+function turnArrow(dt){const h=!SET.arrow||!!G.ride;if($('nav').hidden!==h)$('nav').hidden=h;if(!navP||h)return;const c=cam.getWorldDirection(_v),rel=angDiff(Math.atan2(navP.x-P.x,navP.z-P.z),Math.atan2(c.x,c.z));navA+=angDiff(rel,navA)*(1-Math.exp(-9*dt));$('nava').style.transform=`rotateX(${LAND?0:46}deg) rotateZ(${(-navA*57.2958).toFixed(1)}deg)`}
 function navStep(dt,to){while(G.path.length&&Math.hypot(G.path[0].x-P.x,G.path[0].z-P.z)<9)G.path.shift();
   const pts=[{x:P.x,z:P.z},...G.path,{x:to.x,z:to.z}],sg=[];let total=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],L=Math.hypot(b.x-a.x,b.z-a.z);if(L>.5){sg.push({a,L,s:total,ux:(b.x-a.x)/L,uz:(b.z-a.z)/L});total+=L}}
   const at=d=>{const g=sg.find(g=>d<=g.s+g.L)||sg[sg.length-1];if(!g)return null;const q=Math.min(d-g.s,g.L);return{x:g.a.x+g.ux*q,z:g.a.z+g.uz*q,h:Math.atan2(g.ux,g.uz)}};
@@ -1222,7 +1236,7 @@ for(const id of ['left','right','gas','brake']){const b=$(id),off=()=>{K[id]=0;b
 /* the joystick: it comes to wherever the thumb lands on the left side. Up and sideways drive on, down brakes and then reverses, left and right steer a little or a lot. */
 const J={id:null,x:0,y:0,R:54};
 function stickAt(x,y){const z=$('stick'),w=z.clientWidth,h=z.clientHeight;J.x=clamp(x,48,Math.max(48,w-30));J.y=clamp(y,40,Math.max(40,h-44));$('jbase').style.transform=`translate(${J.x}px,${J.y}px)`}
-function stickHome(){J.id=null;const z=$('stick');z.classList.remove('on','gas','brake');$('jknob').style.transform='';stickAt(90,z.clientHeight-94)}
+function stickHome(){J.id=null;const z=$('stick'),low=app.classList.contains('short');J.R=low?46:54;z.classList.remove('on','gas','brake');$('jknob').style.transform='';stickAt(low?76:90,z.clientHeight-(low?68:94))}
 function stickMove(x,y){let dx=x-J.x,dy=y-J.y;const L=Math.hypot(dx,dy)||1,m=Math.min(1,L/J.R);dx=dx/L*m;dy=dy/L*m;$('jknob').style.transform=`translate(${dx*J.R}px,${dy*J.R}px)`;
   const up=-dy/(m||1),k=clamp((m-.18)/.6,0,1),ax=Math.abs(dx);K.jx=Math.sign(dx)*Math.pow(clamp((ax-.14)/.76,0,1),1.35);K.gas=up>-.4?k*clamp(.55+up*.9,.3,1):0;K.brake=up<-.55&&k>.05?1:0;const c=$('stick').classList;c.toggle('gas',K.gas>0);c.toggle('brake',!!K.brake)}
 {const z=$('stick'),loc=ev=>{const b=z.getBoundingClientRect();return turned?[ev.clientY-b.top,b.right-ev.clientX]:[ev.clientX-b.left,ev.clientY-b.top]},off=ev=>{if(ev.pointerId!==J.id)return;K.jx=K.gas=K.brake=0;stickHome()};
@@ -1417,7 +1431,8 @@ const flatQ=new T.Quaternion();
 function shadowsStep(){let i=0;const put=(x,z,h,w,l,y)=>{if(i>=blobN)return;const k=Math.max(0,1-y*.14);_m.compose(_p.set(x,.02+rampAt(x,z),z),flatQ.setFromEuler(_e.set(0,h,0)),_s.set(w*k,1,l*k));blobs.setMatrixAt(i++,_m)};const s=SPEC[P.type];if(P.g.visible)put(P.x,P.z,P.h,s.hw*3.1,s.hl*2.7,P.y);for(const e of ents)if(e.state!=='off'){if(e.kind==='veh')put(e.x,e.z,e.h,e.s.hw*3.1,e.s.hl*2.6,e.y);else{const q={ped:1.3,cart:3,dog:1.1,donkey:2.2}[e.kind];put(e.x,e.z,e.h,q,q,e.y)}}blobs.count=i;blobs.instanceMatrix.needsUpdate=true}
 function bitsStep(dt){for(let i=0;i<BN;i++){const b=bit[i];let s=0;if(b.t>0){b.t-=dt;if(b.float)b.vy*=.98;else b.vy-=18*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;if(!b.float&&b.y<b.s/2){b.y=b.s/2;b.vy*=-.4;b.vx*=.7;b.vz*=.7}s=b.s*Math.min(1,b.t*3)}_m.makeScale(s,s,s).setPosition(b.x||0,b.y||0,b.z||0);bits.setMatrixAt(i,_m)}bits.instanceMatrix.needsUpdate=true}
 function step(dt){G.time+=dt;nearStep();if(G.mode==='play'){updPlayer(dt);if(G.comboT>0)G.comboT-=dt;updJob(dt)}else drawPlayer(dt);for(const e of ents)updEnt(e,dt);bitsStep(dt)}
-function draw(dt){wxBadge();updCam(dt);weatherDraw(dt);shadowsStep();uT.value=G.time;clouds.rotation.y=G.time*.004;sky.position.set(cam.position.x,0,cam.position.z);sun.target.position.set(P.x,0,P.z);sun.position.set(P.x+tod.dir[0],tod.dir[1],P.z+tod.dir[2]);
+let inCock=false;
+function draw(dt){wxBadge();if(inCock!==(G.mode!=='menu'&&G.camMode===2))app.classList.toggle('cock',inCock=!inCock);updCam(dt);weatherDraw(dt);shadowsStep();uT.value=G.time;clouds.rotation.y=G.time*.004;sky.position.set(cam.position.x,0,cam.position.z);sun.target.position.set(P.x,0,P.z);sun.position.set(P.x+tod.dir[0],tod.dir[1],P.z+tod.dir[2]);
   if(head.visible){const x=Math.sin(P.h),z=Math.cos(P.h);head.position.set(P.x+x*1.6,2.2,P.z+z*1.6);head.target.position.set(P.x+x*18,.2,P.z+z*18)}
   if(G.mode==='play')updHud(dt);renderer.render(scene,cam);
   if(eng)eng.set(P.type,G.mode==='play'?clamp(Math.abs(P.f)/SPEC[P.type].max,0,1):0,P.dead?0:Math.min(1,+K.gas||0),G.mode==='play',AC.currentTime)}
@@ -1428,7 +1443,7 @@ function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;if(G
 function pause(on){hornOff();if(on&&G.mode==='play'){stickHome();G.mode='pause';$('pause').hidden=false;for(const k in K)K[k]=0;if(eng)eng.g.gain.value=0}else if(!on&&G.mode==='pause'){G.mode='play';$('pause').hidden=true}}
 function goMenu(){G.mode='menu';for(const k in K)K[k]=0;$('pause').hidden=true;$('hud').hidden=true;$('menu').hidden=false;ring.visible=chev.visible=waiter.visible=rider.visible=leaver.visible=false;G.ride=null;P.hold=P.assist=false;setFare(null);if(P.g.door)P.g.door.visible=false;P.hp=100;P.dead=false;P.stun=0;hornOff();P.g.visible=true;const n=near(4,60,true),e=n.e;place(n.x+e.uz*3,n.z-e.ux*3,Math.atan2(e.ux,e.uz));for(const q of ents)spawn(q,true)}
 for(const b of $('pmore').children){const o=$(b.dataset.for);b.firstElementChild.innerHTML=o.querySelector('svg').innerHTML;b.onclick=()=>{o.click();if(o.id==='breset')pause(false);if(o.id==='bsnd')b.classList.toggle('off',mute)}}
-function start(){initAudio();G.mode='play';G.pts=0;G.lv=1;L.y=L.p=0;G.cash=START_CASH;try{const c=localStorage.getItem('shahada-cash');if(c!==null&&+c>=0)G.cash=+c|0}catch(e){}G.way=null;$('menu').hidden=true;$('hud').hidden=false;newPickup();applySet();toast(tx('hint'),3)}
+function start(){initAudio();if(coarse&&LAND&&VH<=330&&!turned)try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});if(p)p.catch(()=>{})}catch(e){}G.mode='play';G.pts=0;G.lv=1;L.y=L.p=0;G.cash=START_CASH;try{const c=localStorage.getItem('shahada-cash');if(c!==null&&+c>=0)G.cash=+c|0}catch(e){}G.way=null;$('menu').hidden=true;$('hud').hidden=false;newPickup();applySet();toast(tx('hint'),3)}
 const group=(id,items,cur,fn)=>{const el=$(id);items.forEach(([k,html])=>{const b=document.createElement('button');b.innerHTML=html;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{for(const o of el.children)o.setAttribute('aria-pressed',o===b);fn(k)};el.append(b)})};
 group('vehs',['bike','auto','car','tractor'].map(k=>[k,`<span data-t="${k}"></span><small data-t="${k}_"></small>`]),'auto',setVehicle);
 group('times',Object.keys(TIMES).map(k=>[k,`<span data-t="${k}"></span>`]),'day',setTime);
