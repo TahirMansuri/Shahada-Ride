@@ -1293,11 +1293,11 @@ function stickMove(x,y){let dx=x-J.x,dy=y-J.y;const L=Math.hypot(dx,dy)||1,m=Mat
  z.addEventListener('pointermove',ev=>{if(ev.pointerId===J.id&&G.mode==='play')stickMove(...loc(ev))});
  for(const t of ['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,off);addEventListener('resize',()=>{if(J.id===null)stickHome()})}
 addEventListener('contextmenu',ev=>ev.preventDefault());
-const DRIVE={bike:{radius:4.6,hold:18},auto:{radius:4.6,hold:14.5},car:{radius:6.2,hold:18},tractor:{radius:5.6,hold:12.5},bus:{radius:8,hold:10.5}};
+const DRIVE={bike:{radius:4.6,hold:18},auto:{radius:4.6,hold:14.5},car:{radius:5,hold:22,quick:1.2},tractor:{radius:5.6,hold:12.5},bus:{radius:6.9,hold:13,quick:1.08}};
 function updPlayer(dt){const s=SPEC[P.type],D=DRIVE[P.type],surf=near(P.x,P.z),fly=P.air,off=!fly&&(!surf||surf.d>1.5);if(fly&&K.brake)tryFlip();
   if(P.stun>0){P.stun-=dt;if(P.stun<=0){P.stun=0;P.g.visible=true;toRoad()}}
   const on=P.stun<=0&&!P.dead&&!P.hold,rq=on&&!fly&&K.gas&&P.y>.05?rampOn(P.x,P.z):null,thr=on&&!fly?Math.min(1,+K.gas||0):0,brk=on&&!fly&&K.brake?1:0,st=clamp((K.left?1:0)-(K.right?1:0)-(K.jx||0),-1,1);
-  {const back=Math.abs(st)<Math.abs(P.steer)||st*P.steer<0,q=(back?5:K.jx?4.2:lerp(3.8,2,clamp(Math.abs(P.f)/30,0,1)))*dt;P.steer+=clamp(st-P.steer,-q,q)}
+  {const back=Math.abs(st)<Math.abs(P.steer)||st*P.steer<0,q=(back?5:K.jx?4.2:lerp(3.8,2,clamp(Math.abs(P.f)/30,0,1)))*(D.quick||1)*dt;P.steer+=clamp(st-P.steer,-q,q)}
   let fx=Math.sin(P.h),fz=Math.cos(P.h),f=P.vx*fx+P.vz*fz,l=P.vx*fz-P.vz*fx;const max=s.max*(off?(P.type==='tractor'?.85:.5):1);
   if(thr)f+=s.acc*(f<0?2:Math.max(0,1-f/(max*(.35+.65*thr))))*dt;if(brk)f-=(f>.5?34*WEATHER[WX].brake:s.acc*.7*Math.max(0,1+f/9))*dt;
   if(rq&&f>4&&f<27&&(rq.a*(fx*rq.r.ux+fz*rq.r.uz))<0)f+=34*dt;   // a push up the ramp
