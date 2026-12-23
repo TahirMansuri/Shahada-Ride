@@ -142,6 +142,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
   <button id="wayoff" hidden data-t="wayoff"></button><span id="bigc">© OpenStreetMap contributors</span></div>
 
 </div>
+<script src="voices.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 {
@@ -880,7 +881,7 @@ function keeper(b,x,z,i,top,ry=0){const o={...FOLK[i]};delete o.pack;delete o.ba
 
 /* ============ 7. SOUND (made in code, no files) ============ */
 let AC,eng,mute=false;
-function initAudio(){if(AC){AC.resume();return}try{AC=new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),m=AC.createGain();o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=420;g.gain.value=0;m.gain.value=mute?0:.5;o.connect(f);o2.connect(f);f.connect(g);g.connect(m);const cmp=AC.createDynamicsCompressor(),rv=AC.createConvolver(),rg=AC.createGain(),ir=AC.createBuffer(2,AC.sampleRate*.7,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/AC.sampleRate*7)}rv.buffer=ir;rg.gain.value=.16;m.connect(cmp);m.connect(rv);rv.connect(rg);rg.connect(cmp);cmp.connect(AC.destination);o.start();o2.start();const n=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;eng={o,o2,f,g,m,n}}catch(e){AC=null}}
+function initAudio(){if(AC){AC.resume();return}try{AC=new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain(),m=AC.createGain();o.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=420;g.gain.value=0;m.gain.value=mute?0:.5;o.connect(f);o2.connect(f);f.connect(g);g.connect(m);const cmp=AC.createDynamicsCompressor(),rv=AC.createConvolver(),rg=AC.createGain(),ir=AC.createBuffer(2,AC.sampleRate*.7,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/AC.sampleRate*7)}rv.buffer=ir;rg.gain.value=.16;m.connect(cmp);m.connect(rv);rv.connect(rg);rg.connect(cmp);cmp.connect(AC.destination);o.start();o2.start();const n=AC.createBuffer(1,AC.sampleRate*.5,AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;eng={o,o2,f,g,m,n};loadVoice(lang)}catch(e){AC=null}}
 function beep(f,t,type='square',v=.12,to=f){if(!AC||!eng)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g);g.connect(eng.m);o.start();o.stop(n+t)}
 function crash(v,hz=900){if(!AC||!eng)return;const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=eng.n;f.type='lowpass';f.frequency.value=hz;g.gain.value=clamp(v,.1,1);s.connect(f);f.connect(g);g.connect(eng.m);s.start()}
 /* Horns: two or three detuned reeds, driven hard, then shaped by the trumpet of the horn. They sound for as long as the button is held.
@@ -915,7 +916,7 @@ const kinds=[...Array(22).fill('veh'),...Array(coarse?30:40).fill('ped'),...Arra
 const TT=[['auto',['#1d1e22','#f2b400']],['auto',['#f0a400','#1d1e22']],['auto',['#2f8f45','#f2c230']],['car','#3b6fb5'],['car','#b8bcc2'],['car','#9c2c2c'],['jeep','#e8e4d8'],['jeep','#2d5a46'],['bus','#c4161c'],['truck','#e8601c'],['bike','#25479c'],['bike','#1c1c20'],['bike','#c8321f'],['tractor','#2566b0']];
 kinds.forEach((kind,i)=>{const e={kind,state:'off',x:0,z:0,y:0,h:0,vx:0,vz:0,vy:0,rx:0,rz:0,t:0,ph:R(0,6)};
   if(kind==='veh'){const [t,c]=TT[i%TT.length];e.type=t;e.g=trafficMesh(t,c);e.s=SPEC[t];e.r=e.s.hw}
-  if(kind==='ped'){e.g=pedMesh(i);e.r=.45}if(kind==='cart'){e.skin=i%4;e.g=cartMesh(e.skin);e.r=1}if(kind==='dog'){e.g=animalMesh('dog',i%3);e.r=.4;e.beast=1}if(kind==='donkey'){e.g=animalMesh('donkey',i%2);e.r=.75;e.beast=1}
+  e.rate=R(.93,1.1);if(kind==='ped'){const o=FOLK[i%FOLK.length];e.g=pedMesh(i);e.r=.45;e.f=!!o.f;if(o.hair)e.rate=.88}if(kind==='cart'){e.skin=i%4;e.g=cartMesh(e.skin);e.r=1}if(kind==='dog'){e.g=animalMesh('dog',i%3);e.r=.4;e.beast=1}if(kind==='donkey'){e.g=animalMesh('donkey',i%2);e.r=.75;e.beast=1}
   e.g.rotation.order='YXZ';scene.add(e.g);ents.push(e)});
 const lane=(e,A,ux,uz,t,off)=>{e.x=A.x+ux*t+uz*off;e.z=A.z+uz*t-ux*off};      // off > 0 is the left side
 function spawn(e,first){e.g.visible=false;e.state='off';
@@ -941,6 +942,14 @@ const YELLS={mr:{ped:['अरे भाऊ!','गाडी नीट चाल�
  hi:{ped:['अरे भाई!','गाड़ी ठीक से चला!','आँखें हैं या बटन?','हे भगवान!','रुक, भाग मत!','बाप रे!'],cart:['मेरा ठेला!','पैसे भर!','सारे फल गए!','अरे मेरा धंधा!'],veh:['नई गाड़ी है!','ब्रेक मार ना!','लाइसेंस है क्या?','अरे ठोक दी!']},
  en:{ped:['Hey, brother!','Drive properly!','Are you blind?','Oh my god!','Stop right there!','Watch out!'],cart:['My cart!','Pay for this!','All my fruit!','There goes my day!'],veh:['It was brand new!','Use the brakes!','Got a licence?','You hit me!']}};
 const YELL={get ped(){return YELLS[lang].ped},get cart(){return YELLS[lang].cart},get veh(){return YELLS[lang].veh}};
+/* ---- voices ---- voices.js holds one recording per language with the start and length of every line, in the order of YELLS.
+   A line is heard from where the person is, a little higher or lower for each person. Without voices.js the game shows text only. */
+const VO={buf:{},busy:{},on:[],last:{}};
+function loadVoice(l){const V=window.VOICES;if(!AC||!V||!V[l]||VO.buf[l]||VO.busy[l])return;VO.busy[l]=true;const s=atob(V[l].d),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);AC.decodeAudioData(a.buffer,b=>{VO.buf[l]=b;VO.busy[l]=false},()=>{VO.busy[l]=false})}
+function speak(kind,i,{f=false,x=P.x,z=P.z,rate=1,delay=.1,vol=1}={}){if(!AC||!eng)return false;const b=VO.buf[lang];if(!b){loadVoice(lang);return false}const row=window.VOICES[lang].t[kind][i],q=row[f&&row[1]?1:0],t=AC.currentTime+delay;VO.on=VO.on.filter(e=>e>AC.currentTime);if(VO.on.length>2)return false;
+  const s=AC.createBufferSource(),g=AC.createGain(),dx=x-cam.position.x,dz=z-cam.position.z,D=Math.hypot(dx,dz)||1,c=cam.getWorldDirection(new T.Vector3());s.buffer=b;s.playbackRate.value=rate;g.gain.value=vol*2.3/(1+Math.max(0,D-6)*.045);let out=g;if(AC.createStereoPanner&&D>2){out=AC.createStereoPanner();out.pan.value=clamp((dz*c.x-dx*c.z)/D,-1,1)*.65;g.connect(out)}s.connect(g);out.connect(eng.m);s.start(t,q[0],q[1]);const end=t+q[1]/rate;VO.on.push(end);radio.duck=Math.max(radio.duck||0,end);return true}
+// what a person shouts: the bubble and the voice always use the same line, and never the same one twice in a row
+function yell(e,kind,y){const n=YELL[kind].length;let i=Math.random()*n|0;if(i===VO.last[kind])i=(i+1)%n;VO.last[kind]=i;say(e.x,y,e.z,YELL[kind][i]);return speak(kind,i,{f:!!e.f,x:e.x,z:e.z,rate:e.rate||1})}
 const LEVEL=500,BONUS=100;                 // every 500 points is a level, each level pays rupees
 function score(e,p){G.combo=G.comboT>0?G.combo+1:1;G.comboT=3;const v=p*Math.min(G.combo,5);G.pts+=v;{const q=$('score');q.classList.remove('pop');void q.offsetWidth;q.classList.add('pop')}
   const lv=1+Math.floor(G.pts/LEVEL);if(lv>G.lv){G.cash+=BONUS*(lv-G.lv);G.lv=lv;toast(tx('lvlup')+' +₹'+BONUS,2);beep(660,.12,'triangle',.2);setTimeout(()=>beep(880,.12,'triangle',.2),120);setTimeout(()=>beep(1320,.25,'triangle',.2),240)}
@@ -955,10 +964,10 @@ function hit(e){const sp=Math.hypot(P.vx,P.vz),m=SPEC[P.type].mass,dx=e.x-P.x,dz
   if(e.state==='fly'||e.state==='wreck'&&e.kind!=='veh')return;
   if(sp<3.5&&e.kind!=='veh'){e.x+=nx*.12;e.z+=nz*.12;P.vx*=.9;P.vz*=.9;return}
   if(e.kind==='veh'){const ratio=m/(m+e.s.mass),imp=Math.max(rel,0);e.x+=nx*.25;e.z+=nz*.25;e.vx+=nx*imp*ratio*1.5+P.vx*ratio*.3;e.vz+=nz*imp*ratio*1.5+P.vz*ratio*.3;P.vx-=nx*imp*(1-ratio)*1.35;P.vz-=nz*imp*(1-ratio)*1.35;
-    if(imp>5){const cr=nx*Math.cos(P.h)-nz*Math.sin(P.h);e.spin=(cr>0?1:-1)*imp*.13*ratio*2;if(imp>12&&e.s.mass<=1.4){e.state='fly';e.vy=Math.min(6,imp*.24);e.wx=R(-1,1)*imp*.12;e.wz=R(-1,1)*imp*.16}else e.state='wreck';if(e.t<=0){score(e,imp>15?100:50);if(Math.random()<.6)say(e.x,3.4,e.z,pick(YELL.veh));e.t=1.5}crash(imp/24);burst((P.x+e.x)/2,1,(P.z+e.z)/2,7,['#ffd43b','#ff8a1c','#777777'],6,.16,.8);P.shake=Math.min(1,imp/28);hurt(imp*.35/m)}return}
+    if(imp>5){const cr=nx*Math.cos(P.h)-nz*Math.sin(P.h);e.spin=(cr>0?1:-1)*imp*.13*ratio*2;if(imp>12&&e.s.mass<=1.4){e.state='fly';e.vy=Math.min(6,imp*.24);e.wx=R(-1,1)*imp*.12;e.wz=R(-1,1)*imp*.16}else e.state='wreck';if(e.t<=0){score(e,imp>15?100:50);if(Math.random()<.6)yell(e,'veh',3.4);e.t=1.5}crash(imp/24);burst((P.x+e.x)/2,1,(P.z+e.z)/2,7,['#ffd43b','#ff8a1c','#777777'],6,.16,.8);P.shake=Math.min(1,imp/28);hurt(imp*.35/m)}return}
   e.state='fly';e.vx=P.vx*.75+nx*3;e.vz=P.vz*.75+nz*3;e.vy=clamp(sp*.26,2,8);e.wx=sp*.22;e.wz=R(-3,3);e.t=0;P.shake=Math.max(P.shake,.25);
-  if(e.kind==='cart'){P.vx*=.82;P.vz*=.82;burst(e.x,1.4,e.z,24,FRUIT[e.skin],7);crash(.45,1800);score(e,75);say(e.x,3.6,e.z,pick(YELL.cart));hurt(3/m)}
-  else{P.vx*=.94;P.vz*=.94;crash(.25,500);beep(420,.35,'triangle',.18,170);score(e,25);say(e.x,3.4,e.z,pick(YELL.ped))}}
+  if(e.kind==='cart'){P.vx*=.82;P.vz*=.82;burst(e.x,1.4,e.z,24,FRUIT[e.skin],7);crash(.45,1800);score(e,75);yell(e,'cart',3.6);hurt(3/m)}
+  else{P.vx*=.94;P.vz*=.94;crash(.25,500);score(e,25);if(!yell(e,'ped',3.4))beep(420,.35,'triangle',.18,170)}}
 
 const bray=()=>[0,.32,.64,.96].forEach((d,i)=>setTimeout(()=>beep(i%2?290:560,.27,'sawtooth',.13,i%2?250:430),d*1000)),bark=v=>{beep(520,.09,'sawtooth',v,240);setTimeout(()=>beep(480,.1,'sawtooth',v,210),170)};
 // dogs and donkeys: wander near the road, stand about, clear off when hooted at; dogs also chase passing vehicles
@@ -1005,12 +1014,12 @@ const arrow=new T.Mesh(new T.ConeGeometry(.42,1.4,4).rotateX(Math.PI/2),new T.Me
 const nodeNear=(x,z)=>{const n=near(x,z,true);return n.t<n.e.L/2?n.e.a:n.e.b};
 function newPickup(){const from=nodeNear(P.x,P.z),c=PLACES.map((p,i)=>[i,route(from,p.node).len]).filter(q=>q[1]>120&&q[1]<1e8).sort((a,b)=>a[1]-b[1]);G.job={step:0,to:placeAt(pick(c.slice(0,3))[0])};G.pathT=0}
 function jobArrive(){const j=G.job;beep(660,.15,'triangle',.2);setTimeout(()=>beep(990,.25,'triangle',.2),130);
-  if(j.step===0){const c=PLACES.map((p,i)=>[i,route(PLACES[j.to.i].node,p.node).len]).filter(q=>q[1]>350&&q[1]<2300),[i,len]=pick(c);G.job={step:1,to:placeAt(i),len,t:Math.round(len/(SPEC[P.type].max*.42)+16)};toast(tx('seated')+' '+nm(PLACES[i][0]),2.6)}
-  else{const pay=Math.round((j.len*.12+j.t*3)/10)*10;G.cash+=pay;P.hp=Math.min(100,P.hp+35);toast(tx('arrived')+' +₹'+pay,2.6);newPickup()}
+  if(j.step===0){const c=PLACES.map((p,i)=>[i,route(PLACES[j.to.i].node,p.node).len]).filter(q=>q[1]>350&&q[1]<2300),[i,len]=pick(c);G.job={step:1,to:placeAt(i),len,f:Math.random()<.5,t:Math.round(len/(SPEC[P.type].max*.42)+16)};toast(tx('seated')+' '+nm(PLACES[i][0]),2.6);speak('fare',0,{f:G.job.f,delay:.45})}
+  else{const pay=Math.round((j.len*.12+j.t*3)/10)*10;G.cash+=pay;P.hp=Math.min(100,P.hp+35);toast(tx('arrived')+' +₹'+pay,2.6);speak('fare',1,{f:j.f,delay:.45});newPickup()}
   G.pathT=0}
 function updJob(dt){const j=G.job;if(!j)return;const to=G.way||j.to;ring.position.set(to.x,2.5,to.z);
   if(G.way&&Math.hypot(P.x-to.x,P.z-to.z)<9){G.way=null;G.pathT=0;toast(tx('reached'),1.8);beep(880,.2,'triangle',.2)}ring.cone.position.y=13+Math.sin(G.time*3);ring.cone.rotation.y=G.time*2;
-  if(j.step===1){j.t-=dt;if(j.t<=0){toast(tx('late'),2.4);beep(300,.5,'sawtooth',.14,120);newPickup();return}}
+  if(j.step===1){j.t-=dt;if(j.t<=0){toast(tx('late'),2.4);speak('fare',2,{f:j.f,delay:.5});beep(300,.5,'sawtooth',.14,120);newPickup();return}}
   if(Math.hypot(P.x-j.to.x,P.z-j.to.z)<8){jobArrive();return}
   G.pathT-=dt;if(G.pathT<=0){G.pathT=.7;const n=near(P.x,P.z,true),a=route(n.e.a,to.node),b=route(n.e.b,to.node),r=n.t+a.len<n.e.L-n.t+b.len?a:b;G.path=r.path.map(i=>nodes[i])}
   let q=G.path.find(p=>Math.hypot(p.x-P.x,p.z-P.z)>14)||to;if(G.path.length<3&&Math.hypot(P.x-to.x,P.z-to.z)<90)q=to;arrow.visible=true;{const f=G.camMode===2?7:0;arrow.position.set(P.x+Math.sin(P.h)*f,(f?3.1:3.9)+Math.sin(G.time*4)*.12,P.z+Math.cos(P.h)*f)}arrow.rotation.y=Math.atan2(q.x-P.x,q.z-P.z)}
@@ -1117,7 +1126,7 @@ function setWay(x,z){const n=near(x,z,true);G.way={x:n.x,z:n.z,node:n.t<n.e.L/2?
  bcv.addEventListener('pointerup',up);bcv.addEventListener('pointercancel',up);bcv.addEventListener('wheel',ev=>{ev.preventDefault();zoomBig(Math.exp(-ev.deltaY*.0015),...loc(ev))},{passive:false});
  $('mapbtn').onclick=openMap;$('bigx').onclick=closeMap;$('zin').onclick=()=>zoomBig(1.4);$('zout').onclick=()=>zoomBig(1/1.4);$('zme').onclick=()=>{BM.x=P.x;BM.z=P.z;drawBig()};$('wayoff').onclick=()=>{G.way=null;G.pathT=0;updJob(0);drawBig()};$('fix').onclick=repair;
  addEventListener('resize',()=>{if(G.mode==='map')drawBig()})}
-function setLang(l){lang=l;try{localStorage.setItem('shahada-lang',l)}catch(e){}document.documentElement.lang=l;for(const e of app.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);for(const e of app.querySelectorAll('[data-a]'))e.setAttribute('aria-label',tx(e.dataset.a));
+function setLang(l){lang=l;loadVoice(l);try{localStorage.setItem('shahada-lang',l)}catch(e){}document.documentElement.lang=l;for(const e of app.querySelectorAll('[data-t]'))e.textContent=tx(e.dataset.t);for(const e of app.querySelectorAll('[data-a]'))e.setAttribute('aria-label',tx(e.dataset.a));
   for(const b of app.querySelectorAll('.lang')){b.innerHTML=['मराठी','हिंदी','English'].map((t,i)=>`<span${LANGS[i]===l?' class="on"':''}>${t}</span>`).join('');b.setAttribute('aria-label','भाषा / Language: '+['मराठी','हिंदी','English'][LANGS.indexOf(l)])}
   $('keys').textContent=coarse?'':tx('keys');buildRadio();drawScreen();$('play').textContent=tx('play')+(best?' ('+tx('best')+' '+best+')':'');areaT=0;hudT=0;paintSigns()}
 
@@ -1164,7 +1173,7 @@ function tune(i){initAudio();if(!AC||!eng)return;const t=AC.currentTime;if(radio
   if(i===OWN)playOwn();radioTick();drawRadio();drawScreen()}
 function playOwn(){const f=radio.files[radio.k];if(!f){$('rfile').click();return}if(!radio.el){radio.el=new Audio();radio.el.addEventListener('ended',()=>skip(1));radio.el.addEventListener('error',()=>{if(radio.i===OWN&&radio.el.src)toast(tx('badfile'),2)});try{AC.createMediaElementSource(radio.el).connect(eng.m)}catch(e){}}if(radio.url)URL.revokeObjectURL(radio.url);radio.url=URL.createObjectURL(f);radio.el.src=radio.url;const p=radio.el.play();if(p)p.catch(()=>{});drawRadio()}
 function skip(d){if(radio.i===OWN&&radio.files.length){radio.k=(radio.k+d+radio.files.length)%radio.files.length;playOwn();drawScreen()}else{const n=OWN+(radio.files.length?1:0);tune((radio.i+d+n)%n)}}
-function radioTick(){if(!AC||!eng)return;const live=G.mode==='play'&&!document.hidden,v=radio.vol*(G.camMode===2?1:.72);if(radio.band){const t=AC.currentTime;radio.bus.gain.setTargetAtTime(live?v:0,t,.08);if(live&&AC.state==='running'){if(radio.next<t)radio.next=t+.08;while(radio.next<t+.45){radio.band.bar(radio.bar++,radio.next);radio.next+=radio.band.len}}}
+function radioTick(){if(!AC||!eng)return;const live=G.mode==='play'&&!document.hidden,v=radio.vol*(G.camMode===2?1:.72)*(radio.duck>AC.currentTime?.4:1);if(radio.band){const t=AC.currentTime;radio.bus.gain.setTargetAtTime(live?v:0,t,.08);if(live&&AC.state==='running'){if(radio.next<t)radio.next=t+.08;while(radio.next<t+.45){radio.band.bar(radio.bar++,radio.next);radio.next+=radio.band.len}}}
   if(radio.el&&radio.i===OWN){radio.el.volume=clamp(v,0,1);if(!live&&!radio.el.paused)radio.el.pause();else if(live&&radio.el.paused&&radio.el.src&&!radio.el.ended){const p=radio.el.play();if(p)p.catch(()=>{})}}}
 setInterval(radioTick,120);
 function drawRadio(){$('rname').textContent=radioName();$('radiobtn').classList.toggle('on',radio.i>=0);[...$('rlist').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===(radio.i<0?OWN+1:radio.i)));}
@@ -1197,7 +1206,7 @@ $('bsnd').onclick=()=>{mute=!mute;if(eng)eng.m.gain.value=mute?0:.5;$('bsnd').qu
 document.addEventListener('visibilitychange',()=>{if(document.hidden){closeMap();pause(true);if(AC)AC.suspend()}else if(AC)AC.resume()});addEventListener('blur',()=>{hornOff();for(const k in K)K[k]=0});
 setVehicle('auto');setTime('day');goMenu();
 for(const b of app.querySelectorAll('.lang'))b.onclick=()=>setLang(LANGS[(LANGS.indexOf(lang)+1)%3]);setLang(lang);$('play').disabled=false;
-window.shahada={P,G,K,step,draw,start,setTime,setVehicle,place,PLACES,renderer,houses,near,flip,vehicle,trafficMesh,pedMesh,animalMesh,L,NEAR,Band,STATIONS,radio,tune,nextCam,nearStep,slots,trees,updCam,playerMesh,scene,ents,T,openMap,closeMap,setLang,repair,setWay,BM,AREAS,hurt,TXT,hornVoice,HORNS,cam,stop:()=>{loop=()=>{}}};
+window.shahada={P,G,K,step,draw,start,setTime,setVehicle,place,PLACES,renderer,houses,near,flip,vehicle,trafficMesh,pedMesh,animalMesh,L,NEAR,Band,STATIONS,radio,tune,nextCam,VO,speak,yell,hit,YELL,nearStep,slots,trees,updCam,playerMesh,scene,ents,T,openMap,closeMap,setLang,repair,setWay,BM,AREAS,hurt,TXT,hornVoice,HORNS,cam,stop:()=>{loop=()=>{}}};
 requestAnimationFrame(t=>{last=t;loop(t)});
 }
 </script>
