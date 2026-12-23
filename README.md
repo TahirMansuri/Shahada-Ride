@@ -50,3 +50,7 @@ To make another town, replace `MAP`, `PLACES`, `AREAS`, `ROADS` and `TOWN` in `i
 ## Credits
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Roads, the river and villages follow the map. Neighbourhood names come from published local addresses, so their exact positions are approximate. Houses, shops and shop names are invented. 3D engine: [Three.js](https://threejs.org) (MIT).
+
+## Author
+
+Created by [Tahir Mansuri](https://github.com/TahirMansuri).
