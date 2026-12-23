@@ -1,0 +1,34 @@
+# शहादा राइड (Shahada Ride)
+
+A 3D open-world driving game on the real street map of Shahada, Nandurbar district, Maharashtra. It runs in the browser on phones and computers, with nothing to install.
+
+शहादा की असली सड़कों पर बाइक, ऑटो, कार या ट्रैक्टर चलाइए, सवारी को समय पर पहुँचाइए और धमाल कीजिए।
+
+## Play
+
+Open `index.html` in a browser. An internet connection is needed, because Three.js and the font load from a CDN.
+
+To give the game its own link with GitHub Pages: **Settings > Pages > Deploy from a branch > main > / (root)**.
+
+## Controls
+
+| Action | Computer | Phone |
+| --- | --- | --- |
+| Drive | W A S D or arrow keys | On-screen buttons |
+| Drift | Space | |
+| Horn | H | हॉर्न |
+| Camera | C | Camera button |
+| Back to road | R | Reset button |
+| Pause | P or Esc | Pause button |
+
+## Files
+
+- `index.html`: the whole game (HTML, CSS and JavaScript)
+- `data/map.json`: roads and river, the same data that is embedded in `index.html`
+- `tools/trace_map.py`: the script that produced the map data
+
+To make another town, replace `MAP`, `PLACES` and `TOWN` in `index.html`.
+
+## Credits
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Roads, the river and public places follow the map; houses, shops and shop names are invented. 3D engine: [Three.js](https://threejs.org) (MIT).
