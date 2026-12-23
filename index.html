@@ -136,7 +136,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
 #app.touch.joy #pmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,88vw)}#pmore button{min-height:64px;border-radius:14px;background:var(--deep);font-weight:700;font-size:13px;line-height:1.1;padding:6px 4px}#pmore svg{display:block;margin:0 auto 3px}#pmore .off{opacity:.55}#app.land #pmore button{min-height:52px}
 #app.touch.land #setbox .sw{min-height:40px;padding:3px 12px}#app.touch.land #setbox .go{grid-column:1/-1;min-height:40px}#app.touch.land #setbox .lang{height:40px}#app.touch.land #setbox{gap:6px 10px;padding:7px 14px}
 /* lying screens: the turn arrow sits in one line with the job at the very top, so the road stays free */
-#app.land #job{flex-direction:row;justify-content:center;gap:6px;top:8px;height:48px;align-items:stretch}#app.land #job>div:not(#nav){display:flex;flex-direction:column;justify-content:center;min-width:0;padding:2px 10px;font-size:13px;line-height:1.15}#app.land #jobt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#app.land #jobc{font-size:17px;line-height:1.1;white-space:nowrap}
+#app.land #job{flex-direction:row;justify-content:center;gap:6px;top:8px;height:48px;align-items:stretch}#app.land #job>div:not(#nav){display:flex;flex-direction:column;justify-content:center;min-width:142px;padding:2px 10px;font-size:13px;line-height:1.15}#app.land #jobt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#app.land #jobc{font-size:17px;line-height:1.1;white-space:nowrap}
 #app.land #nav{position:static;transform:none;flex-direction:row;gap:6px;flex:none;border-radius:12px;padding:0 10px 0 5px;background:rgba(43,10,28,.78)}#app.land #nav[hidden]{display:none}#app.land #navp{width:42px;height:42px;perspective:none}#app.land #nava{width:42px;height:42px;margin:0}#app.land #navt{background:none;padding:0;font-size:15px}#app.slim #navt{white-space:normal;width:74px;font-size:13px;line-height:1.1}
 /* driver's seat on a standing screen: a smaller arrow, clear of the windscreen */
 #app.cock:not(.land) #nav{transform:translateX(-50%) scale(.68);transform-origin:50% 0}#app.cock.land #speed{display:none}
@@ -259,7 +259,7 @@ const TXT={ // key: [Marathi, Hindi, English]
   hint:['बाणाच्या मागे चला, प्रवासी घ्या!','तीर के पीछे चलो, सवारी उठाओ!','Follow the arrow to your passenger!'],seated:['प्रवासी बसला! चला:','सवारी बैठी! चलो:','Passenger in! Go to:'],arrived:['पोहोचलो!','पहुँच गए!','Made it!'],late:['वेळ संपली! प्रवासी उतरला','समय खत्म! सवारी उतर गई','Time up! The passenger left'],
   get:['प्रवासी घ्या:','सवारी लो:','Pick up at:'],drop:['येथे सोडा:','यहाँ छोड़ो:','Drop at:'],go:['इथे चला','यहाँ चलो','Your marker'],reached:['ठिकाण आले!','जगह आ गई!','You are here!'],sec:['सेकंद','सेकंड','sec'],m:['मी','मी','m'],
   nogl:['या ब्राउझरमध्ये 3D (WebGL) चालत नाही','इस ब्राउज़र में 3D (WebGL) नहीं चलता','This browser cannot run 3D (WebGL)'],nolib:['गेम लोड झाला नाही, पेज रीलोड करा','गेम लोड नहीं हुआ, पेज रीलोड करें','The game did not load. Reload the page'],
-  bus:['ST बस','ST बस','ST Bus'],bus_:['थांबे आणि प्रवासी','स्टॉप और सवारी','Stops and fares'],stop:['थांबा','स्टॉप','Stop'],pax:['प्रवासी','सवारी','on board'],buscall:['थांबा! थांबा!','रोको! रोको!','Stop, stop!'],busgo:['पुढचा थांबा:','अगला स्टॉप:','Next stop:'],busdone:['फेरी पूर्ण!','फेरा पूरा!','Round complete!'],
+  bus:['सिटी बस','सिटी बस','City Bus'],bus_:['थांबे आणि प्रवासी','स्टॉप और सवारी','Stops and fares'],stop:['थांबा','स्टॉप','Stop'],pax:['प्रवासी','सवारी','on board'],buscall:['थांबा! थांबा!','रोको! रोको!','Stop, stop!'],busgo:['पुढचा थांबा:','अगला स्टॉप:','Next stop:'],busdone:['फेरी पूर्ण!','फेरा पूरा!','Round complete!'],
   bike:['बाईक','बाइक','Bike'],bike_:['वेगवान, हलकी','तेज़, हल्की','Quick, light'],auto:['रिक्षा','ऑटो','Auto'],auto_:['गल्लीचा राजा','गली का राजा','King of lanes'],car:['कार','कार','Car'],car_:['सर्वात वेगवान','सबसे तेज़','Fastest'],tractor:['ट्रॅक्टर','ट्रैक्टर','Tractor'],tractor_:['सगळं तोडतो','सब तोड़ दे','Unstoppable'],
   day:['दिवस','दिन','Day'],eve:['संध्याकाळ','शाम','Evening'],night:['रात्र','रात','Night']};
 const nm=a=>a[LANGS.indexOf(lang)],tx=k=>nm(TXT[k]);
@@ -308,7 +308,7 @@ const head=new T.SpotLight(0xffe2a8,900,85,.62,.6,1.7);head.visible=false;
 scene.add(sun,sun.target,hemi,head,head.target);
 let VW=1,VH=1,turned=false;                    // size of the playing area, whichever way it is turned
 let LAND=false;
-function resize(){if(innerWidth>innerHeight)turned=false;VW=turned?innerHeight:innerWidth;VH=turned?innerWidth:innerHeight;app.classList.toggle('turned',turned);app.classList.toggle('land',LAND=VH<=500&&VW>=560);app.classList.toggle('short',LAND&&VH<=330);app.classList.toggle('slim',LAND&&VW<700);app.classList.toggle('narrow',VW<=430);app.style.setProperty('--vw',VW/100+'px');renderer.setPixelRatio(pr);renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}
+function resize(){if(innerWidth>innerHeight)turned=false;VW=turned?innerHeight:innerWidth;VH=turned?innerWidth:innerHeight;app.classList.toggle('turned',turned);app.classList.toggle('land',LAND=VH<=500&&VW>=560);app.classList.toggle('short',LAND&&VH<=330);app.classList.toggle('slim',LAND&&(VW<700||VW<900&&!coarse));app.classList.toggle('narrow',VW<=430);app.style.setProperty('--vw',VW/100+'px');renderer.setPixelRatio(pr);renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}
 // Portrait/landscape button: real orientation lock where the browser allows it, otherwise the page turns itself
 async function flip(){if(turned){turned=false;resize();navHome();stickHome();return}
   if(innerWidth>innerHeight){try{screen.orientation.unlock();if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}if(innerWidth>innerHeight)toast(tx('turn'),2);return}
@@ -547,7 +547,7 @@ const SPEC={
  auto:{max:25,acc:14,turn:2.5,grip:7,hw:.85,hl:1.55,mass:.9,col:['#1d1e22','#f2b400'],cam:8},
  car:{max:42,acc:19,turn:2,grip:5,hw:1.05,hl:2.2,mass:1.3,col:'#f7f4ee',cam:9},
  tractor:{max:19,acc:12,turn:1.9,grip:8,hw:1.2,hl:2.1,mass:3,col:'#c8261c',cam:9.5},
- bus:{max:23,acc:8,turn:1.55,grip:8,hw:1.5,hl:5.8,mass:4,col:'#c4161c',cam:15,up:2.6,lane:11},truck:{hw:1.4,hl:4.2,max:11,mass:3.5},jeep:{hw:1.05,hl:2.2,max:15,mass:1.4}};
+ bus:{max:23,acc:8,turn:1.55,grip:8,hw:1.5,hl:5.8,mass:4,col:['#f6f5f0','#0b8f8c','#f28a1c'],cam:15,up:2.6,lane:11},truck:{hw:1.4,hl:4.2,max:11,mass:3.5},jeep:{hw:1.05,hl:2.2,max:15,mass:1.4}};
 function person(b,x,y,z,shirt,sit,skin='#9c6540',hair='#1d1512'){b.add('rbox',x,y+.42,z,.52,.76,.34,shirt).add('cyl',x,y+.84,z,.16,.16,.16,skin).add('ball',x,y+1.02,z,.38,.44,.4,skin).add('ball',x,y+1.13,z-.04,.41,.3,.42,hair);if(sit)b.add('box',x-.17,y+.05,z+.3,.18,.2,.6,'#2f3b55').add('box',x+.17,y+.05,z+.3,.18,.2,.6,'#2f3b55').add('box',x-.32,y+.5,z+.28,.13,.14,.6,skin,.25).add('box',x+.32,y+.5,z+.28,.13,.14,.6,skin,.25)}
 const SHIRT=['#c81e63','#0b8f8c','#f0a018','#2c6fbb','#e8e2d4','#6a9a3a','#8b4fa0','#d8432f'];
 /* --- modelling kit: curved shells, pipes and turned parts, each with its own finish ---
@@ -649,12 +649,12 @@ function vehicle(type,col){const b=new Body(),W=[],wh=(x,z,r,w)=>W.push({x,z,r,w
     b.decal(0,0,.76,1.475,.5).decal(0,0,.99,-1.535,.56,Math.PI).decal(5,0,1.21,-1.5,.95,Math.PI);for(const s of [-1,1])b.decal(4,s*.862,.82,-.98,.62,s*Math.PI/2);
     wh(0,1.12,.33,.17);wh(.72,-.9,.33,.17);wh(-.72,-.9,.33,.17)}
 
-  if(type==='bus'){st='bus';const c=col,cr='#f3e3bd',IN='#4b4a50',H=1.42,L=5.7;
+  if(type==='bus'){st='bus';const city=Array.isArray(col),c=city?col[0]:col,cr=city?col[1]:'#f3e3bd',c2=city?col[2]:'#e9a91f',IN='#4b4a50',H=1.42,L=5.7;
     // lower shell, roof, floor; from the driver's seat only thin panels, so that one can look in
     if(noDriver)b.fin(PLASTIC).add('box',H-.03,1.22,-.2,.05,1.1,L*2-1.4,'#e9dcc0').add('box',-H+.03,1.22,-.2,.05,1.1,L*2-1.4,'#e9dcc0').add('box',0,1.2,L-.25,2.5,1.1,.05,IN).add('box',0,2.765,-.2,2.72,.02,L*2-1.2,'#efe6d0').fin(PAINT);else b.loft([rr(L,1.24,1.24,.62,1.72,.12,.06),rr(L-.12,1.38,1.38,.56,1.8,.12,.04),rr(L-.6,H,H,.52,1.82,.1,.03),rr(-L+.5,H,H,.52,1.82,.1,.03),rr(-L+.1,1.38,1.38,.56,1.82,.12,.04),rr(-L,1.26,1.26,.64,1.76,.12,.06)],c);
     b.loft([rr(L-.32,1.2,.96,2.86,3.2,.04,.2),rr(L-.6,1.38,1.2,2.8,3.4,.04,.3,5),rr(L-1.1,H,1.3,2.78,3.46,.04,.36,5),rr(-L+.7,H,1.3,2.78,3.46,.04,.36,5),rr(-L+.15,1.38,1.2,2.8,3.38,.04,.32,5),rr(-L,1.26,1.06,2.86,3.22,.04,.24)].map((r,i)=>i<2?r.length===16?r:r:r).filter((r,i,a)=>r.length===24),c);
     b.fin(CLOTH).add('box',0,1.0,0,2.6,.05,L*2-.5,IN).fin(PAINT);
-    for(const s of [-1,1]){b.fin(PAINT).add('box',s*(H+.012),1.6,-.1,.03,.2,L*2-1.2,cr).add('box',s*(H+.012),1.42,-.1,.03,.05,L*2-1.2,'#e9a91f').add('box',s*(H+.012),2.88,-.1,.03,.07,L*2-1.3,cr).fin(CHROME).add('box',s*(H+.02),.72,0,.03,.04,6.0-1.7,STEEL);
+    for(const s of [-1,1]){b.fin(PAINT).add('box',s*(H+.012),1.6,-.1,.03,.2,L*2-1.2,cr).add('box',s*(H+.012),1.42,-.1,.03,.05,L*2-1.2,c2).add('box',s*(H+.012),2.88,-.1,.03,.07,L*2-1.3,cr).fin(CHROME).add('box',s*(H+.02),.72,0,.03,.04,6.0-1.7,STEEL);
       // windows: posts, half-open glass, guard rails
       for(let i=0;i<=8;i++){const z=-5.18+i*1.12;b.fin(PAINT).bx(s*(H-.03),2.3,z,.09,1.04,.13,c);if(i<8){b.fin(PLASTIC).add('box',s*(H-.02),1.85,z+.56,.07,.05,1.0,INK).add('box',s*(H-.02),2.78,z+.56,.07,.05,1.0,INK).fin(CHROME);{const q=z+.06+(i%3===0?.5:0),X=s*(H-.05);b.clear([X,1.86,q],[X,1.86,q+.52],[X,2.77,q+.52],[X,2.77,q])}for(const y of [2.0,2.14])b.tube([[s*(H+.01),y,z+.06],[s*(H+.01),y,z+1.06]],.014,STEEL,4)}}
       b.fin(PAINT).tube([[s*1.38,1.8,L-.3],[s*1.3,2.86,L-.5]],.08,c).tube([[s*1.3,1.76,-L+.08],[s*1.28,2.86,-L+.08]],.09,c);
@@ -667,15 +667,15 @@ function vehicle(type,col){const b=new Body(),W=[],wh=(x,z,r,w)=>W.push({x,z,r,w
     for(const s of [-1,1])b.clear([s*.04,1.8,L-.06],[s*1.26,1.8,L-.22],[s*1.18,2.84,L-.46],[s*.04,2.84,L-.32]).fin(PLASTIC).tube(noFare?[[s*.3,1.8,L-.02],[s*.3,1.82,L-.02]]:[[s*.3,1.8,L-.02],[s*.75,2.35,L-.2]],.014,INK,4);
     b.fin(PLASTIC).tube([[0,1.78,L-.04],[0,2.86,L-.31]],.035,INK).tube([[-1.27,1.8,L-.2],[0,1.79,L-.03],[1.27,1.8,L-.2]],.03,INK).bx(0,1.03,L+.01,.86,.4,.06,INK);for(let i=0;i<5;i++)b.fin(CHROME).add('box',0,.89+i*.07,L+.045,.8,.018,.02,STEEL);
     b.fin(PLASTIC).bx(0,.62,L+.08,2.6,.26,.2,'#d8d4ca').bx(0,.62,-L-.06,2.6,.24,.18,'#d8d4ca').fin(PAINT).bx(0,1.5,L+.0,2.2,.1,.05,cr);
-    b.fin(PLASTIC).bx(0,3.08,L-.34,1.9,.36,.22,INK).decal(2,0,3.08,L-.222,1.36,0,-.04);
+    b.fin(PLASTIC).bx(0,3.08,L-.34,1.9,.36,.22,INK).decal(city?10:2,0,3.08,L-.222,1.36,0,-.04);
     // rear: window, ladder, plate; roof carrier
-    b.fin(GLASS).add('box',0,2.32,-L+.04,2.4,.92,.03,'#33454f').fin(PAINT).bx(0,1.8,-L+.02,2.5,.1,.08,c).fin(CHROME);for(const x of [.55,.95])b.tube([[x,1.0,-L-.1],[x,3.2,-L-.1],[x,3.5,-L+.35]],.026,STEEL);for(let y=1.2;y<3.3;y+=.32)b.tube([[.55,y,-L-.1],[.95,y,-L-.1]],.02,STEEL,5);
-    for(const s of [-1,1])b.tube([[s*1.02,3.5,-L+.35],[s*1.02,3.62,-L+.4],[s*1.02,3.62,.4],[s*1.02,3.5,.45]],.024,STEEL);for(let z=-5.2;z<.5;z+=.8)b.tube([[-1.02,3.6,z],[1.02,3.6,z]],.018,STEEL,4);
-    b.fin(CLOTH).bx(-.3,3.74,-4.2,.8,.4,1,'#7a5b3a').bx(.4,3.72,-3.1,.7,.34,.8,'#31556e');
+    b.fin(GLASS).add('box',0,2.32,-L+.04,2.4,.92,.03,'#33454f').fin(PAINT).bx(0,1.8,-L+.02,2.5,.1,.08,c).fin(CHROME);if(!city)for(const x of [.55,.95])b.tube([[x,1.0,-L-.1],[x,3.2,-L-.1],[x,3.5,-L+.35]],.026,STEEL);if(!city)for(let y=1.2;y<3.3;y+=.32)b.tube([[.55,y,-L-.1],[.95,y,-L-.1]],.02,STEEL,5);
+    for(const s of [-1,1])b.tube(city?[[s*1.2,3.3,-L+.8],[s*1.2,3.3,-L+.9]]:[[s*1.02,3.5,-L+.35],[s*1.02,3.62,-L+.4],[s*1.02,3.62,.4],[s*1.02,3.5,.45]],.024,STEEL);if(!city)for(let z=-5.2;z<.5;z+=.8)b.tube([[-1.02,3.6,z],[1.02,3.6,z]],.018,STEEL,4);
+    if(city)b.fin(PAINT).bx(0,3.54,-1.2,1.5,.2,2.2,'#e4e3dc').bx(0,3.52,2.6,.9,.14,.9,'#e4e3dc');else b.fin(CLOTH).bx(-.3,3.74,-4.2,.8,.4,1,'#7a5b3a').bx(.4,3.72,-3.1,.7,.34,.8,'#31556e');
     // seats and people
     for(let i=0;i<8;i++){const z=-4.7+i*1.05;for(const s of [-1,1]){if(noDriver&&i>5)continue;b.fin(CLOTH).bx(s*.78,1.35,z,1.0,.14,.45,'#2f5f86').bx(s*.78,1.75,z-.25,1.0,.74,.12,'#2f5f86');if(!noFare&&(i*3+s+1)%4!==1)for(const q of (i+s)%3?[.26]:[.26,-.24]){const S=SHIRT[(i*5+q*8+s+9|0)%8];b.add('orb',s*(.78+q),1.72,z+.02,.42,.6,.32,S).add('orb',s*(.78+q),2.18,z+.03,.27,.33,.3,SKIN).add('orb',s*(.78+q),2.25,z,.3,.28,.32,'#17110f')}}}
     man(b,-.75,1.32,4.45,{drv:1,shirt:'#b48a4e',hands:[.18,1.72,4.98],pants:'#6d5836'});b.fin(PLASTIC);if(!noDriver)b.add('cyl',-.75,1.72,5.02,.52,.04,.52,INK,.9);b.fin(PAINT);
-    for(const s of [-1,1])b.decal(3,s*(H+.03),1.12,.9,2.2,s*Math.PI/2);b.decal(0,0,.66,L+.19,.7).decal(0,-.4,1.5,-L-.03,.7,Math.PI);
+    for(const s of [-1,1])b.decal(city?9:3,s*(H+.03),1.12,.9,2.2,s*Math.PI/2);b.decal(0,0,.66,L+.19,.7).decal(0,-.4,1.5,-L-.03,.7,Math.PI);
     wh(1.37,3.35,.55,.34);wh(-1.37,3.35,.55,.34);wh(1.22,-2.9,.55,.5);wh(-1.22,-2.9,.55,.5)}
 
   if(type==='truck'){st='bus';const c=col,Y='#ffd43b',WD='#a8713c';
@@ -723,7 +723,7 @@ const clearMat=new T.MeshStandardMaterial({vertexColors:true,transparent:true,op
 clearMat.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=vColor.rgb;')};
 const extras=b=>{const g=new T.Mesh(decalMesh(b),decalMat);if(b.gl)g.add(new T.Mesh(b.gl.geo(),clearMat));return g};
 /* number plates, route board and painted lettering */
-const DECALS=[['MH 39 SR 001','#111','#ffc928'],['MH 39 SR 001','#111','#ffffff'],['शहादा - नंदुरबार','#ffb52e','#141416'],['एसटी बस','#f3e3bd'],['रिक्षा','#ffd43b'],['शहादा','#c81e63'],['शुभ यात्रा','#7d0f45'],['जय किसान','#ffffff'],['HORN OK PLEASE','#7d0f45']];
+const DECALS=[['MH 39 SR 001','#111','#ffc928'],['MH 39 SR 001','#111','#ffffff'],['शहादा - नंदुरबार','#ffb52e','#141416'],['एसटी बस','#f3e3bd'],['रिक्षा','#ffd43b'],['शहादा','#c81e63'],['शुभ यात्रा','#7d0f45'],['जय किसान','#ffffff'],['HORN OK PLEASE','#7d0f45'],['सिटी बस','#0b6f6c'],['शहादा शहर','#ffb52e','#141416']];
 const decalMat=new T.MeshLambertMaterial({transparent:true,alphaTest:.35,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function paintDecals(){if(decalMat.map)decalMat.map.dispose();decalMat.map=textTex(1024,1024,x=>DECALS.forEach(([s,f,g],i)=>{const X=i%2*512,Y=(i>>1)*128;x.save();x.beginPath();x.rect(X,Y,512,128);x.clip();if(g){x.fillStyle=g;x.fillRect(X,Y,512,128);x.strokeStyle='#222';x.lineWidth=6;x.strokeRect(X+6,Y+6,500,116)}x.fillStyle=f;fitText(x,s,X+256,Y+70,i<2?430:470,i<2?84:96);x.restore()}));decalMat.needsUpdate=true}
 paintDecals();
@@ -1293,15 +1293,16 @@ function stickMove(x,y){let dx=x-J.x,dy=y-J.y;const L=Math.hypot(dx,dy)||1,m=Mat
  z.addEventListener('pointermove',ev=>{if(ev.pointerId===J.id&&G.mode==='play')stickMove(...loc(ev))});
  for(const t of ['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,off);addEventListener('resize',()=>{if(J.id===null)stickHome()})}
 addEventListener('contextmenu',ev=>ev.preventDefault());
-function updPlayer(dt){const s=SPEC[P.type],surf=near(P.x,P.z),fly=P.air,off=!fly&&(!surf||surf.d>1.5);if(fly&&K.brake)tryFlip();
+const DRIVE={bike:{radius:4.6,hold:18},auto:{radius:4.6,hold:14.5},car:{radius:6.2,hold:18},tractor:{radius:5.6,hold:12.5},bus:{radius:8,hold:10.5}};
+function updPlayer(dt){const s=SPEC[P.type],D=DRIVE[P.type],surf=near(P.x,P.z),fly=P.air,off=!fly&&(!surf||surf.d>1.5);if(fly&&K.brake)tryFlip();
   if(P.stun>0){P.stun-=dt;if(P.stun<=0){P.stun=0;P.g.visible=true;toRoad()}}
   const on=P.stun<=0&&!P.dead&&!P.hold,rq=on&&!fly&&K.gas&&P.y>.05?rampOn(P.x,P.z):null,thr=on&&!fly?Math.min(1,+K.gas||0):0,brk=on&&!fly&&K.brake?1:0,st=clamp((K.left?1:0)-(K.right?1:0)-(K.jx||0),-1,1);
-  P.steer+=clamp(st-P.steer,-6*dt,6*dt);
+  {const back=Math.abs(st)<Math.abs(P.steer)||st*P.steer<0,q=(back?5:K.jx?4.2:lerp(3.8,2,clamp(Math.abs(P.f)/30,0,1)))*dt;P.steer+=clamp(st-P.steer,-q,q)}
   let fx=Math.sin(P.h),fz=Math.cos(P.h),f=P.vx*fx+P.vz*fz,l=P.vx*fz-P.vz*fx;const max=s.max*(off?(P.type==='tractor'?.85:.5):1);
   if(thr)f+=s.acc*(f<0?2:Math.max(0,1-f/(max*(.35+.65*thr))))*dt;if(brk)f-=(f>.5?34*WEATHER[WX].brake:s.acc*.7*Math.max(0,1+f/9))*dt;
   if(rq&&f>4&&f<27&&(rq.a*(fx*rq.r.ux+fz*rq.r.uz))<0)f+=34*dt;   // a push up the ramp
   if(f>max&&P.y<.05)f-=(f-max)*2*dt;if(!thr&&!brk)f*=Math.exp(-(fly?.05:off?1.5:.55)*dt);if(!on&&!fly)f*=Math.exp(-(P.hold?14:3)*dt);if(P.assist)f-=clamp(f,-30*dt,30*dt);
-  P.h+=P.steer*s.turn*clamp(f/9,-1,1)/(1+Math.abs(f)/42)*(fly?.3:K.hand?1.35:1)*dt;
+  {const v=Math.abs(f),a=v/D.radius,b=D.hold*(.6+.4*WEATHER[WX].grip)/Math.max(v,.5),yaw=v<.05?0:a*b/Math.hypot(a,b);P.h+=P.steer*Math.sign(f)*yaw*(fly?.3:K.hand?1.7:1)*dt}
   l*=Math.exp(-(fly?0:K.hand?1.1:s.grip*WEATHER[WX].grip)*dt);if(K.hand&&!fly)f*=Math.exp(-.7*dt);
   fx=Math.sin(P.h);fz=Math.cos(P.h);P.vx=fx*f+fz*l;P.vz=fz*f-fx*l;P.f=f;P.x+=P.vx*dt;P.z+=P.vz*dt;jumpStep(dt);
   const kerb=!fly&&surf&&surf.d>-.4&&surf.d<1.6&&surf.e.c>0;if(kerb!==P.kerb){P.kerb=kerb;if(Math.abs(f)>5){P.bump=1;P.shake=Math.max(P.shake,.12)}}if(off&&Math.abs(f)>6)P.bump=Math.max(P.bump||0,.35);
