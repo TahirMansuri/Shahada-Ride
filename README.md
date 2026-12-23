@@ -67,5 +67,10 @@ Created by [Tahir Mansuri](https://github.com/TahirMansuri).
 
 ## निर्माता
 
-**ताहिर हुसैन नज़ीर मंसूरी** (Tahir Husain Nazir Mansuri)
-विभागाध्यक्ष (HOD), असिस्टेंट प्रोफ़ेसर, लीड सिस्टम इंजीनियर
+**ताहिर हुसैन नज़ीर मंसूरी** (Tahir Husen Najir Mansuri)
+लीड सिस्टम इंजीनियर, विभागाध्यक्ष, असिस्टेंट प्रोफ़ेसर
+
+## आवाज़ों का श्रेय
+
+- कार का इंजन: Ivan "qubodup" Gabovitch, CC BY-SA 3.0. बस का इंजन: Mike Koenig, "Stephan", "SpeedJunkie", Marianne Gagnon, CC BY-SA 3.0. दोनों SuperTuxKart से, लूप और आवाज़ का स्तर बदला गया। `sounds.js` भी CC BY-SA 3.0 में है।
+- धुन के वाद्य: MuseScore General SoundFont (MIT)। धुन इसी गेम के लिए बनी है।

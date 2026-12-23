@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")"
 KEY=$(realpath -m "${1:-test-key.jks}"); PASS=${2:-android}; JAR=${ANDROID_JAR:-/usr/lib/android-sdk/platforms/android-23/android.jar}
 rm -rf build && mkdir -p build/assets/www/vendor build/classes build/dex
-cp ../voices.js build/assets/www/ && cp vendor/* build/assets/www/vendor/
+cp ../voices.js ../sounds.js ../music.js build/assets/www/ && cp vendor/* build/assets/www/vendor/
 python3 - <<'P'
 s=open('../index.html').read()
 def r(a,b):
