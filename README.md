@@ -18,7 +18,8 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 | Drift | Space | |
 | Horn (hold it: people and animals move aside) | H | हॉर्न |
 | Look around | Move the mouse, or Q and E; wheel zooms | Drag on the picture |
-| Camera | C | Camera button |
+| Camera: behind, above, driver seat | C | Camera button |
+| Radio: next station | T | Radio button |
 | Back to road | R | Reset button |
 | Full map | M | Tap the small map |
 | Repair | F | Repair button (shown when damaged) |
@@ -32,6 +33,10 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 - Bumping carts, vehicles and people gives mayhem points. Every 500 points is a level, and each level pays ₹100. Hits in quick succession multiply the points up to 5 times.
 - Dogs always dodge. Bumping a donkey costs ₹50.
 - Languages: Marathi (default), Hindi and English, changed with one button on the start and pause screens.
+
+## Radio
+
+The four stations play original tunes that are composed and performed in code, so there is no licensed music in this repository. "My songs" plays audio files that the player picks on their own device. The files are not uploaded.
 
 ## Files
 
