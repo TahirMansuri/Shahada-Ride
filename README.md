@@ -64,3 +64,8 @@ Created by [Tahir Mansuri](https://github.com/TahirMansuri).
 ## Android ऐप
 
 `android/build.sh` चलाने पर `android/build/shahada-ride.apk` बनता है। ज़रूरी औज़ार फ़ाइल के ऊपर लिखे हैं।
+
+## निर्माता
+
+**ताहिर हुसैन नज़ीर मंसूरी** (Tahir Husain Nazir Mansuri)
+विभागाध्यक्ष (HOD), असिस्टेंट प्रोफ़ेसर, लीड सिस्टम इंजीनियर

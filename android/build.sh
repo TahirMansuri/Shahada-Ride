@@ -14,7 +14,7 @@ def r(a,b):
     s=s.replace(a,b)
 f=''.join("@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;src:url(vendor/baloo-2-%s-wght-normal.woff2) format('woff2');unicode-range:%s}"%q for q in (
  ('devanagari','U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF'),('latin-ext','U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF'),('latin','U+0000-00FF,U+2000-206F,U+20AC,U+2191,U+2193,U+2212,U+2215')))
-r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">','<style>'+f+'</style>')
+r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" media="print" onload="this.media=\'all\'">','<style>'+f+'</style>')
 r('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js','vendor/three.min.js')
 open('build/assets/www/index.html','w').write(s)
 P
