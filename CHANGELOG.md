@@ -9,32 +9,32 @@
 | नंबर | ब्रांच | कमिट | तारीख |
 | --- | --- | --- | --- |
 | 27 | `feature/27-profile-steering-music` | यही ब्रांच | 23 दिसंबर 2026 |
-| 26 | `feature/26-real-sounds` | `992a377` | 23 दिसंबर 2026 |
-| 25 | `feature/25-loading-music-credits` | `a2b634c` | 23 दिसंबर 2026 |
-| 24 | `feature/24-android-app` | `3dc6491` | 23 दिसंबर 2026 |
-| 23 | `feature/23-traffic-police` | `2990f03` | 23 दिसंबर 2026 |
-| 22 | `feature/22-city-bus-steering` | `b6be0a5` | 23 दिसंबर 2026 |
-| 21 | `feature/21-st-bus` | `f876c23` | 23 दिसंबर 2026 |
-| 20 | `fix/20-driver-view-arrow` | `a57f8a0` | 23 दिसंबर 2026 |
-| 19 | `docs/19-ideas-list` | `a114e11` | 23 दिसंबर 2026 |
-| 18 | `feature/18-smooth-engine-light-snow` | `0b6a35e` | 23 दिसंबर 2026 |
-| 17 | `feature/17-joystick` | `71ebbe0` | 23 दिसंबर 2026 |
-| 16 | `feature/16-fast-bonus-weather-icon` | `6985ae4` | 23 दिसंबर 2026 |
-| 15 | `feature/15-map-modes` | `74e69cf` | 23 दिसंबर 2026 |
-| 14 | `feature/14-stunt-ramps` | `ac630fe` | 23 दिसंबर 2026 |
-| 13 | `feature/13-weather` | `2ca15fb` | 23 दिसंबर 2026 |
-| 12 | `feature/12-boarding-settings` | `fb61d03` | 23 दिसंबर 2026 |
-| 11 | `feature/11-navigation` | `c91c94c` | 23 दिसंबर 2026 |
-| 10 | `feature/10-real-voices` | `f9f3ace` | 23 दिसंबर 2026 |
-| 09 | `feature/09-npc-voices` | `bf66b27` | 23 दिसंबर 2026 |
-| 08 | `docs/08-changelog` | `5112cbb` | 23 दिसंबर 2026 |
-| 07 | `feature/07-driver-view-radio` | `da2a8a0` | 23 दिसंबर 2026 |
-| 06 | `feature/06-shops-trees-banners` | `590670d` | 23 दिसंबर 2026 |
-| 05 | `feature/05-animals-people-camera` | `cf23b7e` | 23 दिसंबर 2026 |
-| 04 | `feature/04-indian-vehicles` | `898f1e0` | 23 दिसंबर 2026 |
-| 03 | `feature/03-map-repair-languages` | `bece410` | 23 दिसंबर 2026 |
-| 02 | `feature/02-3d-horn-landscape` | `2db4bce` | 23 दिसंबर 2026 |
-| 01 | `feature/01-base-game` | `9c04f10` | 23 दिसंबर 2026 |
+| 26 | `feature/26-real-sounds` | `61f1d42` | 23 दिसंबर 2026 |
+| 25 | `feature/25-loading-music-credits` | `678cb1d` | 23 दिसंबर 2026 |
+| 24 | `feature/24-android-app` | `0aadb97` | 23 दिसंबर 2026 |
+| 23 | `feature/23-traffic-police` | `7e92ebd` | 23 दिसंबर 2026 |
+| 22 | `feature/22-city-bus-steering` | `a6638e7` | 23 दिसंबर 2026 |
+| 21 | `feature/21-st-bus` | `b622134` | 23 दिसंबर 2026 |
+| 20 | `fix/20-driver-view-arrow` | `70bfc92` | 23 दिसंबर 2026 |
+| 19 | `docs/19-ideas-list` | `fdc06cb` | 23 दिसंबर 2026 |
+| 18 | `feature/18-smooth-engine-light-snow` | `c5f4739` | 23 दिसंबर 2026 |
+| 17 | `feature/17-joystick` | `a6925ef` | 23 दिसंबर 2026 |
+| 16 | `feature/16-fast-bonus-weather-icon` | `095f5fd` | 23 दिसंबर 2026 |
+| 15 | `feature/15-map-modes` | `fb6d3eb` | 23 दिसंबर 2026 |
+| 14 | `feature/14-stunt-ramps` | `09cba56` | 23 दिसंबर 2026 |
+| 13 | `feature/13-weather` | `06a0136` | 23 दिसंबर 2026 |
+| 12 | `feature/12-boarding-settings` | `7cdee9e` | 23 दिसंबर 2026 |
+| 11 | `feature/11-navigation` | `6430f26` | 23 दिसंबर 2026 |
+| 10 | `feature/10-real-voices` | `262aaf3` | 23 दिसंबर 2026 |
+| 09 | `feature/09-npc-voices` | `103e97b` | 23 दिसंबर 2026 |
+| 08 | `docs/08-changelog` | `bae6972` | 23 दिसंबर 2026 |
+| 07 | `feature/07-driver-view-radio` | `09adf13` | 23 दिसंबर 2026 |
+| 06 | `feature/06-shops-trees-banners` | `efa7cfa` | 23 दिसंबर 2026 |
+| 05 | `feature/05-animals-people-camera` | `1eea561` | 23 दिसंबर 2026 |
+| 04 | `feature/04-indian-vehicles` | `b009efe` | 23 दिसंबर 2026 |
+| 03 | `feature/03-map-repair-languages` | `7d53a5d` | 23 दिसंबर 2026 |
+| 02 | `feature/02-3d-horn-landscape` | `a81f7f9` | 23 दिसंबर 2026 |
+| 01 | `feature/01-base-game` | `22edf2c` | 23 दिसंबर 2026 |
 
 ## 27: निर्माता की फ़ोटो, रंगीन किनारा, संगीत का बटन और स्टीयरिंग
 
