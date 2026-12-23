@@ -60,3 +60,7 @@ Voices: made with [ElevenLabs](https://elevenlabs.io).
 ## Author
 
 Created by [Tahir Mansuri](https://github.com/TahirMansuri).
+
+## Android ऐप
+
+`android/build.sh` चलाने पर `android/build/shahada-ride.apk` बनता है। ज़रूरी औज़ार फ़ाइल के ऊपर लिखे हैं।
