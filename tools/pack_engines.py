@@ -16,4 +16,9 @@ for f,ts in (('4-199261-A-0',((.06,.27),(.29,.55))),('4-207124-A-0',((.08,.42),(
     x=d[int(a*32000):int(b*32000)].copy();x[:160]*=np.linspace(0,1,160);k=min(len(x)//3,3200);x[-k:]*=np.linspace(1,0,k)**1.5;x*=.8/abs(x).max();cuts.append([round(at/32000,3),round(len(x)/32000,3)]);parts+=[x,np.zeros(6400,np.float32)];at+=len(x)+6400
 p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','32000','-ac','1','-i','-','-c:a','libmp3lame','-b:a','56k','-f','mp3','-'],input=np.concatenate(parts).astype(np.float32).tobytes(),capture_output=True).stdout
 o['dog']={'s':0,'n':round(at/32000,3),'c':cuts,'d':base64.b64encode(p).decode()};print('dog',cuts,len(p))
+# a light sprinkle of rain: "Wind and Sprinkling Rain" by asbestos bill, CC0 (freesound.org, through ESC-50)
+d=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','/tmp/snd/esc/rain/4-181286-A-10.wav','-af','highpass=f=260,highpass=f=260,lowpass=f=7000','-ac','1','-ar','32000','-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
+d=d[3200:-3200];X=19200;n=len(d)-X;q=np.linspace(0,1,X);l=d[:n].copy();l[:X]=d[:X]*np.sqrt(q)+d[n:]*np.sqrt(1-q);l*=.1/l.std();l=np.tanh(l)
+t=np.concatenate([l[-16000:],l,l[:16000]]).astype(np.float32);p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar','32000','-ac','1','-i','-','-c:a','libmp3lame','-b:a','56k','-f','mp3','-'],input=t.tobytes(),capture_output=True).stdout
+o['rain']={'s':.5,'n':round(n/32000,5),'d':base64.b64encode(p).decode()};print('rain',n/32000,len(p))
 open('sounds.js','w').write('window.SOUNDS='+json.dumps(o,separators=(',',':'))+';')

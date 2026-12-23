@@ -74,4 +74,5 @@ Created by [Tahir Mansuri](https://github.com/TahirMansuri).
 
 - कार का इंजन: Ivan "qubodup" Gabovitch, CC BY-SA 3.0. बस का इंजन: Mike Koenig, "Stephan", "SpeedJunkie", Marianne Gagnon, CC BY-SA 3.0. दोनों SuperTuxKart से, लूप और आवाज़ का स्तर बदला गया। `sounds.js` भी CC BY-SA 3.0 में है।
 - कुत्तों का भौंकना: felix.blume, ahill86, UnderlinedDesigns (freesound.org), CC0. ESC-50 संग्रह से।
+- बारिश: "Wind and Sprinkling Rain", asbestos bill (freesound.org), CC0. ESC-50 संग्रह से।
 - धुन के वाद्य: MuseScore General SoundFont (MIT)। धुन इसी गेम के लिए बनी है।
