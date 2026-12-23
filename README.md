@@ -44,7 +44,8 @@ The four stations play original tunes that are composed and performed in code, s
 - `voices.js`: what people shout, in three languages. The game also runs without it, with text only
 - `data/map.json`: roads and river, the same data that is embedded in `index.html`
 - `CHANGELOG.md`: what changed, in which branch and commit
-- `tools/make_voices.py`: the script that produced the voices
+- `voices/`: the original recordings
+- `tools/pack_voices.py`: cuts the recordings into lines and packs them into `voices.js`
 - `tools/trace_map.py`: the script that produced the map data
 
 To make another town, replace `MAP`, `PLACES`, `AREAS`, `ROADS` and `TOWN` in `index.html`.
@@ -53,7 +54,7 @@ To make another town, replace `MAP`, `PLACES`, `AREAS`, `ROADS` and `TOWN` in `i
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Roads, the river and villages follow the map. Neighbourhood names come from published local addresses, so their exact positions are approximate. Houses, shops and shop names are invented. 3D engine: [Three.js](https://threejs.org) (MIT).
 
-Voices: made with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0).
+Voices: made with [ElevenLabs](https://elevenlabs.io).
 
 ## Author
 

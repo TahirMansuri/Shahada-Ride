@@ -8,7 +8,8 @@
 
 | नंबर | ब्रांच | कमिट | तारीख |
 | --- | --- | --- | --- |
-| 09 | `feature/09-npc-voices` | यही ब्रांच | 23 दिसंबर 2026 |
+| 10 | `feature/10-real-voices` | यही ब्रांच | 23 दिसंबर 2026 |
+| 09 | `feature/09-npc-voices` | `bf66b27` | 23 दिसंबर 2026 |
 | 08 | `docs/08-changelog` | `5112cbb` | 23 दिसंबर 2026 |
 | 07 | `feature/07-driver-view-radio` | `da2a8a0` | 23 दिसंबर 2026 |
 | 06 | `feature/06-shops-trees-banners` | `590670d` | 23 दिसंबर 2026 |
@@ -17,6 +18,14 @@
 | 03 | `feature/03-map-repair-languages` | `bece410` | 23 दिसंबर 2026 |
 | 02 | `feature/02-3d-horn-landscape` | `2db4bce` | 23 दिसंबर 2026 |
 | 01 | `feature/01-base-game` | `9c04f10` | 23 दिसंबर 2026 |
+
+## 10: ElevenLabs की आवाज़ें
+
+- 09 की मशीनी आवाज़ें हटाकर Tahir की ElevenLabs से बनाई आवाज़ें लगाईं: 3 भाषाएँ, पुरुष और महिला, कुल 78 लाइनें।
+- सभी लाइनों की आवाज़ का स्तर बराबर किया।
+- असली रिकॉर्डिंग `voices/` में हैं। कोई रिकॉर्डिंग बदलनी हो, तो वही नाम रखकर फ़ाइल बदलें और `python3 tools/pack_voices.py` चलाएँ।
+- `tools/make_voices.py` हटाई, उसकी जगह `tools/pack_voices.py`।
+- शुरुआती स्क्रीन और README में elevenlabs.io का नाम जोड़ा।
 
 ## 09: लोगों की आवाज़
 

@@ -53,7 +53,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
     <div class="row" id="times" role="group" data-a="pickt"></div>
     <button id="mflip" class="flip"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="13" rx="1.5"/><path d="M8 20h11a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-4M15 5a4 4 0 0 1 4 3"/></svg><span data-t="flip"></span></button>
     <button class="go" id="play" disabled>शहर तयार होत आहे…</button>
-    <p id="help"><span id="keys"></span><span data-t="mapc"></span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+    <p id="help"><span id="keys"></span><span data-t="mapc"></span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <span data-t="voicec"></span> <a href="https://elevenlabs.io">elevenlabs.io</a></p>
   </div>
 </section>
 
@@ -199,7 +199,7 @@ const LANGS=['mr','hi','en'];let lang='mr';try{if(LANGS.includes(localStorage.ge
 const TXT={ // key: [Marathi, Hindi, English]
   title:['शहादा राइड','शहादा राइड','Shahada Ride'],tag:['जि. नंदुरबार, खरा नकाशा, फुल्ल धमाल','ज़ि. नंदुरबार, असली मैप, पूरी धमाल','Real map of Shahada, Nandurbar'],
   building:['शहर तयार होत आहे…','शहर बन रहा है…','Building the town…'],play:['खेळा','खेलें','Play'],best:['सर्वोत्तम','बेस्ट','best'],flip:['आडवी किंवा उभी स्क्रीन','आड़ी या खड़ी स्क्रीन','Rotate screen'],
-  mapc:['नकाशा','मैप','Map'],pickv:['गाडी निवडा','गाड़ी चुनिए','Choose a vehicle'],pickt:['वेळ निवडा','समय चुनिए','Choose the time of day'],pts:['धमाल पॉइंट्स','धमाल पॉइंट्स','Mayhem points'],
+  voicec:['आवाज:','आवाज़ें:','Voices:'],mapc:['नकाशा','मैप','Map'],pickv:['गाडी निवडा','गाड़ी चुनिए','Choose a vehicle'],pickt:['वेळ निवडा','समय चुनिए','Choose the time of day'],pts:['धमाल पॉइंट्स','धमाल पॉइंट्स','Mayhem points'],
   pause:['थांबवा','रोकें','Pause'],cam:['कॅमेरा बदला','कैमरा बदलें','Change camera'],cam0:['मागून','पीछे से','From behind'],cam1:['उंचावरून','ऊपर से','From above'],cam2:['ड्रायव्हर सीट','ड्राइवर सीट','Driver seat'],radio:['रेडिओ','रेडियो','Radio'],own:['माझी गाणी','मेरे गाने','My songs'],off:['रेडिओ बंद','रेडियो बंद','Radio off'],rprev:['मागचे','पिछला','Previous'],rnext:['पुढचे','अगला','Next'],vol:['आवाज','आवाज़','Volume'],badfile:['हे गाणे वाजत नाही','यह गाना नहीं चलता','This song will not play'],reset:['रस्त्यावर परत','सड़क पर वापस','Back to the road'],snd:['आवाज चालू किंवा बंद','आवाज़ चालू या बंद','Sound on or off'],left:['डावीकडे','बाएँ','Left'],right:['उजवीकडे','दाएँ','Right'],
   brake:['ब्रेक','ब्रेक','Brake'],gas:['रेस','रेस','Gas'],horn:['हॉर्न','हॉर्न','Horn'],paused:['खेळ थांबला आहे','खेल रुका है','Paused'],resume:['पुढे खेळा','जारी रखें','Resume'],quit:['गाडी बदला','गाड़ी बदलें','Change vehicle'],
   openmap:['पूर्ण नकाशा','पूरा मैप','Full map'],maptitle:['शहादा शहराचा नकाशा','शहादा शहर का मैप','Map of Shahada'],maphint:['कुठेही टॅप करा, रस्ता दिसेल','कहीं भी टैप करें, रास्ता दिखेगा','Tap anywhere to get a route'],close:['बंद करा','बंद करें','Close'],zin:['मोठे करा','ज़ूम इन','Zoom in'],zout:['लहान करा','ज़ूम आउट','Zoom out'],zme:['माझी जागा','मेरी जगह','My position'],wayoff:['मार्ग रद्द करा','रास्ता हटाएँ','Clear route'],
@@ -916,7 +916,7 @@ const kinds=[...Array(22).fill('veh'),...Array(coarse?30:40).fill('ped'),...Arra
 const TT=[['auto',['#1d1e22','#f2b400']],['auto',['#f0a400','#1d1e22']],['auto',['#2f8f45','#f2c230']],['car','#3b6fb5'],['car','#b8bcc2'],['car','#9c2c2c'],['jeep','#e8e4d8'],['jeep','#2d5a46'],['bus','#c4161c'],['truck','#e8601c'],['bike','#25479c'],['bike','#1c1c20'],['bike','#c8321f'],['tractor','#2566b0']];
 kinds.forEach((kind,i)=>{const e={kind,state:'off',x:0,z:0,y:0,h:0,vx:0,vz:0,vy:0,rx:0,rz:0,t:0,ph:R(0,6)};
   if(kind==='veh'){const [t,c]=TT[i%TT.length];e.type=t;e.g=trafficMesh(t,c);e.s=SPEC[t];e.r=e.s.hw}
-  e.rate=R(.93,1.1);if(kind==='ped'){const o=FOLK[i%FOLK.length];e.g=pedMesh(i);e.r=.45;e.f=!!o.f;if(o.hair)e.rate=.88}if(kind==='cart'){e.skin=i%4;e.g=cartMesh(e.skin);e.r=1}if(kind==='dog'){e.g=animalMesh('dog',i%3);e.r=.4;e.beast=1}if(kind==='donkey'){e.g=animalMesh('donkey',i%2);e.r=.75;e.beast=1}
+  e.rate=R(.95,1.06);if(kind==='ped'){const o=FOLK[i%FOLK.length];e.g=pedMesh(i);e.r=.45;e.f=!!o.f;if(o.hair)e.rate=.91}if(kind==='cart'){e.skin=i%4;e.g=cartMesh(e.skin);e.r=1}if(kind==='dog'){e.g=animalMesh('dog',i%3);e.r=.4;e.beast=1}if(kind==='donkey'){e.g=animalMesh('donkey',i%2);e.r=.75;e.beast=1}
   e.g.rotation.order='YXZ';scene.add(e.g);ents.push(e)});
 const lane=(e,A,ux,uz,t,off)=>{e.x=A.x+ux*t+uz*off;e.z=A.z+uz*t-ux*off};      // off > 0 is the left side
 function spawn(e,first){e.g.visible=false;e.state='off';
