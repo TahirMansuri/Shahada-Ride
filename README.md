@@ -16,7 +16,8 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 | --- | --- | --- |
 | Drive | W A S D or arrow keys | On-screen buttons |
 | Drift | Space | |
-| Horn (hold it: people and cows move aside) | H | हॉर्न |
+| Horn (hold it: people and animals move aside) | H | हॉर्न |
+| Look around | Move the mouse, or Q and E; wheel zooms | Drag on the picture |
 | Camera | C | Camera button |
 | Back to road | R | Reset button |
 | Full map | M | Tap the small map |
@@ -28,6 +29,8 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 
 - Every player starts with ₹500. Money is remembered in the browser.
 - A repair costs ₹100, and is free for a player who has less than ₹100.
+- Bumping carts, vehicles and people gives mayhem points. Every 500 points is a level, and each level pays ₹100. Hits in quick succession multiply the points up to 5 times.
+- Dogs always dodge. Bumping a donkey costs ₹50.
 - Languages: Marathi (default), Hindi and English, changed with one button on the start and pause screens.
 
 ## Files
