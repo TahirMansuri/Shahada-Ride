@@ -19,8 +19,16 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 | Horn (hold it: people and cows move aside) | H | हॉर्न |
 | Camera | C | Camera button |
 | Back to road | R | Reset button |
+| Full map | M | Tap the small map |
+| Repair | F | Repair button (shown when damaged) |
 | Portrait or landscape | Resize the window | Turn the phone, or use the rotate button |
 | Pause | P or Esc | Pause button |
+
+## Rules
+
+- Every player starts with ₹500. Money is remembered in the browser.
+- A repair costs ₹100, and is free for a player who has less than ₹100.
+- Languages: Marathi (default), Hindi and English, changed with one button on the start and pause screens.
 
 ## Files
 
@@ -28,8 +36,8 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 - `data/map.json`: roads and river, the same data that is embedded in `index.html`
 - `tools/trace_map.py`: the script that produced the map data
 
-To make another town, replace `MAP`, `PLACES` and `TOWN` in `index.html`.
+To make another town, replace `MAP`, `PLACES`, `AREAS`, `ROADS` and `TOWN` in `index.html`.
 
 ## Credits
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Roads, the river and public places follow the map; houses, shops and shop names are invented. 3D engine: [Three.js](https://threejs.org) (MIT).
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database License (ODbL). Roads, the river and villages follow the map. Neighbourhood names come from published local addresses, so their exact positions are approximate. Houses, shops and shop names are invented. 3D engine: [Three.js](https://threejs.org) (MIT).
