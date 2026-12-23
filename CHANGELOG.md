@@ -8,7 +8,8 @@
 
 | नंबर | ब्रांच | कमिट | तारीख |
 | --- | --- | --- | --- |
-| 18 | `feature/18-smooth-engine-light-snow` | यही ब्रांच | 23 दिसंबर 2026 |
+| 19 | `docs/19-ideas-list` | यही ब्रांच | 23 दिसंबर 2026 |
+| 18 | `feature/18-smooth-engine-light-snow` | `0b6a35e` | 23 दिसंबर 2026 |
 | 17 | `feature/17-joystick` | `71ebbe0` | 23 दिसंबर 2026 |
 | 16 | `feature/16-fast-bonus-weather-icon` | `6985ae4` | 23 दिसंबर 2026 |
 | 15 | `feature/15-map-modes` | `74e69cf` | 23 दिसंबर 2026 |
@@ -26,6 +27,10 @@
 | 03 | `feature/03-map-repair-languages` | `bece410` | 23 दिसंबर 2026 |
 | 02 | `feature/02-3d-horn-landscape` | `2db4bce` | 23 दिसंबर 2026 |
 | 01 | `feature/01-base-game` | `9c04f10` | 23 दिसंबर 2026 |
+
+## 19: आइडिया की लिस्ट
+
+- नई फ़ाइल `IDEAS.md`: आगे के फ़ीचर, हर एक का नंबर और हालत। गेम में कोई बदलाव नहीं।
 
 ## 18: इंजन की नरम आवाज़ और हल्की बर्फ़
 
