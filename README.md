@@ -16,9 +16,10 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 | --- | --- | --- |
 | Drive | W A S D or arrow keys | On-screen buttons |
 | Drift | Space | |
-| Horn | H | हॉर्न |
+| Horn (hold it: people and cows move aside) | H | हॉर्न |
 | Camera | C | Camera button |
 | Back to road | R | Reset button |
+| Portrait or landscape | Resize the window | Turn the phone, or use the rotate button |
 | Pause | P or Esc | Pause button |
 
 ## Files
