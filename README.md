@@ -42,6 +42,7 @@ The four stations play original tunes that are composed and performed in code, s
 
 - `index.html`: the whole game (HTML, CSS and JavaScript)
 - `data/map.json`: roads and river, the same data that is embedded in `index.html`
+- `CHANGELOG.md`: what changed, in which branch and commit
 - `tools/trace_map.py`: the script that produced the map data
 
 To make another town, replace `MAP`, `PLACES`, `AREAS`, `ROADS` and `TOWN` in `index.html`.
