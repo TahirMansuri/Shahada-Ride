@@ -28,6 +28,7 @@ To give the game its own link with GitHub Pages: **Settings > Pages > Deploy fro
 
 ## Rules
 
+- Stop inside the yellow ring to pick up or drop a passenger. The vehicle brakes by itself there when you let go of the gas.
 - Every player starts with ₹500. Money is remembered in the browser.
 - A repair costs ₹100, and is free for a player who has less than ₹100.
 - Bumping carts, vehicles and people gives mayhem points. Every 500 points is a level, and each level pays ₹100. Hits in quick succession multiply the points up to 5 times.
