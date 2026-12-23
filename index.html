@@ -122,6 +122,19 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
 .sw i{flex:none;width:52px;height:30px;border-radius:15px;background:#4a0a2a;position:relative;transition:background .15s}.sw i::after{content:'';position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--teal)}.sw[aria-checked=true] i::after{transform:translateX(22px)}
 #app.land #setbox{width:min(640px,100%);display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:10px 14px}#app.land #setbox h2{grid-column:1/-1;margin:0;font-size:24px}#app.land .sw,#app.land #setbox .lang{margin:0}#app.land #setbox .go{min-height:44px;font-size:20px}
+/* joystick for phones: one round stick on the left, horn and radio on the right; the rest waits in the pause screen */
+#stick{position:absolute;left:0;bottom:0;width:56%;height:44%;pointer-events:auto;touch-action:none;display:none}#app.land #stick{width:44%;height:70%}
+#jbase{position:absolute;left:0;top:0;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;background:rgba(43,10,28,.42);border:3px solid rgba(255,250,240,.6);pointer-events:none}
+#jbase svg{position:absolute;inset:0;width:100%;height:100%;margin:0;stroke-width:5;opacity:.75}
+#jknob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fffaf0;border:6px solid var(--pink);box-shadow:0 4px 0 rgba(43,10,28,.5)}
+#stick.gas #jbase{border-color:#3fd6c4;background:rgba(11,143,140,.42)}#stick.brake #jbase{border-color:#ff7a5c;background:rgba(190,40,30,.42)}#stick.on #jknob{background:var(--yel)}
+#hornbtn svg{display:none}#pmore,#app:not(.touch) #joysw{display:none}
+#app.touch.joy #stick{display:block}#app.joy .pad,#app.joy #tools #bflip,#app.touch.joy #tools #breset,#app.touch.joy #tools #bsnd{display:none}
+#app.touch.joy #hornbtn{right:16px;bottom:26px;width:80px;height:80px;border-radius:50%;padding:0}#app.touch.joy #hornbtn span{display:none}#app.touch.joy #hornbtn svg{display:block;width:38px;height:38px;margin:auto}#app.joy #hornbtn.on{background:var(--yel);color:var(--ink)}
+#app.touch.joy #radiobtn{left:auto;right:28px;bottom:122px;width:56px;height:56px;border-radius:50%;padding:0;justify-content:center}#app.touch.joy #radiobtn span{display:none}
+#app.touch.joy #rpanel{left:auto;right:12px}#app.touch.joy #speed,#app.narrow.touch.joy #speed{bottom:20px}#app.land.touch.joy #speed{bottom:10px}#app.land.joy.touch #job{right:236px}
+#app.touch.joy #pmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(330px,88vw)}#pmore button{min-height:64px;border-radius:14px;background:var(--deep);font-weight:700;font-size:13px;line-height:1.1;padding:6px 4px}#pmore svg{display:block;margin:0 auto 3px}#pmore .off{opacity:.55}#app.land #pmore button{min-height:52px}
+#app.touch.land #setbox .sw{min-height:40px;padding:3px 12px}#app.touch.land #setbox .go{grid-column:1/-1;min-height:40px}#app.touch.land #setbox .lang{height:40px}#app.touch.land #setbox{gap:6px 10px;padding:7px 14px}
 #pause .alt{background:var(--deep);box-shadow:none;font-size:19px;min-height:48px}
 </style>
 <div id="hud" hidden>
@@ -138,14 +151,15 @@ svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-l
   <div id="speed"><span id="kmh">0</span><small>km/h</small></div>
   <div id="nav"><div id="navp"><div id="nava"></div></div><span id="navt"></span></div>
   <div id="toast" role="status"></div>
+  <div id="stick" data-a="joy"><div id="jbase"><svg viewBox="0 0 100 100"><path d="M43 15l7-7 7 7M43 85l7 7 7-7M15 43l-7 7 7 7M85 43l7 7-7 7"/></svg><i id="jknob"></i></div></div>
   <div class="pad" id="pl"><button id="left" data-a="left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="right" data-a="right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="pad" id="pr"><button id="brake" data-t="brake"></button><button id="gas" data-t="gas"></button></div>
-  <button id="hornbtn" data-t="horn"></button>
+  <button id="hornbtn" data-a="horn"><span data-t="horn"></span><svg viewBox="0 0 24 24"><path d="M3 10v4h4l9 5V5l-9 5zM19.5 9a4.5 4.5 0 0 1 0 6"/></svg></button>
   <button id="radiobtn" data-a="radio"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5M13.5 12h4M13.5 16h4"/><circle cx="8.5" cy="14" r="2.5"/></svg><span id="rname"></span></button>
   <div id="rpanel" hidden><div id="rtop"><b data-t="radio"></b><button id="rclose" data-a="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="rlist" role="group"></div><div id="rctl"><button id="rprev" data-a="rprev"><svg viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6zM6 6v12"/></svg></button><input id="rvol" type="range" min="0" max="100" data-a="vol"><button id="rnext" data-a="rnext"><svg viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM18 6v12"/></svg></button></div><input id="rfile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" multiple hidden></div>
 </div>
-<div id="pause" hidden><h2 data-t="paused"></h2><button class="lang" type="button"></button><button class="go" id="resume" data-t="resume"></button><div class="two"><button class="go alt" id="setbtn" data-t="settings"></button><button class="go alt" id="quit" data-t="quit"></button></div></div>
-<div id="set" hidden><div id="setbox"><h2 data-t="settings"></h2><div class="row wx" role="group" data-a="pickw"></div><button class="sw" type="button" role="switch" data-set="arrow"><span data-t="s_arrow"></span><i></i></button><button class="sw" type="button" role="switch" data-set="road"><span data-t="s_road"></span><i></i></button><button class="sw" type="button" role="switch" data-set="pin"><span data-t="s_pin"></span><i></i></button><button class="sw" type="button" role="switch" data-set="turn"><span data-t="s_turn"></span><i></i></button><button class="lang" type="button"></button><button class="go" id="setok" data-t="close"></button></div></div>
+<div id="pause" hidden><h2 data-t="paused"></h2><button class="lang" type="button"></button><button class="go" id="resume" data-t="resume"></button><div class="two"><button class="go alt" id="setbtn" data-t="settings"></button><button class="go alt" id="quit" data-t="quit"></button></div><div id="pmore"><button type="button" data-for="bflip"><svg viewBox="0 0 24 24"></svg><span data-t="flip"></span></button><button type="button" data-for="breset"><svg viewBox="0 0 24 24"></svg><span data-t="toroad"></span></button><button type="button" data-for="bsnd"><svg viewBox="0 0 24 24"></svg><span data-t="snd"></span></button></div></div>
+<div id="set" hidden><div id="setbox"><h2 data-t="settings"></h2><div class="row wx" role="group" data-a="pickw"></div><button class="sw" id="joysw" type="button" role="switch" data-set="joy"><span data-t="s_joy"></span><i></i></button><button class="sw" type="button" role="switch" data-set="arrow"><span data-t="s_arrow"></span><i></i></button><button class="sw" type="button" role="switch" data-set="road"><span data-t="s_road"></span><i></i></button><button class="sw" type="button" role="switch" data-set="pin"><span data-t="s_pin"></span><i></i></button><button class="sw" type="button" role="switch" data-set="turn"><span data-t="s_turn"></span><i></i></button><button class="lang" type="button"></button><button class="go" id="setok" data-t="close"></button></div></div>
 <style>
 #big{position:absolute;inset:0;background:#efe6d2;color:var(--ink);touch-action:none}
 #big canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
@@ -229,7 +243,7 @@ const TXT={ // key: [Marathi, Hindi, English]
   keys:['चालवण्यासाठी W A S D किंवा बाण, ड्रिफ्टसाठी स्पेस, हॉर्न H, नकाशा M, दुरुस्ती F. कॅमेरा फिरवण्यासाठी माऊस हलवा, ड्रायव्हर सीट C, रेडिओ T. ','चलाने के लिए W A S D या ऐरो, ड्रिफ्ट के लिए स्पेस, हॉर्न H, मैप M, मरम्मत F. कैमरा घुमाने के लिए माउस हिलाओ, ड्राइवर सीट C, रेडियो T. ','Drive with W A S D or arrows, drift with Space, horn H, map M, repair F. Move the mouse to look around, driver seat C, radio T. '],
   turn:['उभ्या स्क्रीनसाठी फोन सरळ करा','खड़ी स्क्रीन के लिए फ़ोन सीधा करें','Turn the phone upright for portrait'],fix:['दुरुस्ती','मरम्मत','Repair'],free:['मोफत','फ्री','Free'],
   dead:['गाडी बंद पडली! दुरुस्त करा','गाड़ी बंद हो गई! मरम्मत करो','Broken down! Tap Repair'],fixed:['गाडी एकदम नवीन!','गाड़ी एकदम नई!','Good as new!'],combo:['धमाल!','धमाल!','mayhem!'],splash:['गोमाईत डुबकी!','गोमाई में डुबकी!','Into the Gomai!'],dog:['कुत्रा थोडक्यात वाचला!','कुत्ता बाल-बाल बचा!','The dog dodged you!'],donkey:['गाढवाला जपून!','गधे को बचाओ!','Mind the donkey!'],lvl:['लेव्हल','लेवल','Level'],lvlup:['लेव्हल वाढली!','लेवल बढ़ गई!','Level up!'],
-  pickw:['हवामान निवडा','मौसम चुनिए','Choose the weather'],w_sun:['ऊन','धूप','Sunny'],w_rain:['पाऊस','बारिश','Rain'],w_snow:['बर्फ','बर्फ़','Snow'],w_fog:['धुके','कोहरा','Fog'],w_auto:['बदलते','बदलता','Changing'],jumped:['उड्डाण!','उड़ान!','Big air!'],flipped:['हवेत पलटी!','हवा में पलटी!','Backflip!'],fliphint:['हवेत ब्रेक दाबा: पलटी!','हवा में ब्रेक दबाओ: पलटी!','Brake in the air to flip!'],superfast:['सुपर फास्ट!','सुपर फ़ास्ट!','Super fast!'],early:['सेकंद लवकर!','सेकंड जल्दी!','seconds early!'],wxnow:['आताचं हवामान','अभी का मौसम','Weather now'],mapmode:['नकाशाचा प्रकार','मैप का प्रकार','Map type'],m_std:['साधा','सादा','Plain'],m_sat:['सॅटेलाइट','सैटेलाइट','Satellite'],m_dark:['रात्र','रात','Dark'],settings:['सेटिंग्ज','सेटिंग्स','Settings'],s_arrow:['स्क्रीनवरचा मोठा बाण','स्क्रीन का बड़ा एरो','Big arrow on screen'],s_road:['रस्त्यावरचे बाण','सड़क के एरो','Arrows on the road'],s_pin:['ठिकाणाची खूण','मंज़िल का निशान','Goal marker'],s_turn:['नकाशा गाडीसोबत फिरवा','मैप गाड़ी के साथ घुमाओ','Map turns with vehicle'],nfwd:['सरळ चला','सीधे चलो','Go straight'],nleft:['डावीकडे वळा','बाएँ मुड़ो','Turn left'],nright:['उजवीकडे वळा','दाएँ मुड़ो','Turn right'],nback:['मागे वळा','पीछे मुड़ो','Turn around'],nhere:['इथेच थांबा','यहीं रुको','Stop here'],wave:['इकडे! इकडे!','यहाँ! यहाँ!','Over here!'],
+  pickw:['हवामान निवडा','मौसम चुनिए','Choose the weather'],w_sun:['ऊन','धूप','Sunny'],w_rain:['पाऊस','बारिश','Rain'],w_snow:['बर्फ','बर्फ़','Snow'],w_fog:['धुके','कोहरा','Fog'],w_auto:['बदलते','बदलता','Changing'],jumped:['उड्डाण!','उड़ान!','Big air!'],flipped:['हवेत पलटी!','हवा में पलटी!','Backflip!'],fliphint:['हवेत ब्रेक दाबा: पलटी!','हवा में ब्रेक दबाओ: पलटी!','Brake in the air to flip!'],superfast:['सुपर फास्ट!','सुपर फ़ास्ट!','Super fast!'],early:['सेकंद लवकर!','सेकंड जल्दी!','seconds early!'],wxnow:['आताचं हवामान','अभी का मौसम','Weather now'],mapmode:['नकाशाचा प्रकार','मैप का प्रकार','Map type'],m_std:['साधा','सादा','Plain'],m_sat:['सॅटेलाइट','सैटेलाइट','Satellite'],m_dark:['रात्र','रात','Dark'],settings:['सेटिंग्ज','सेटिंग्स','Settings'],s_arrow:['स्क्रीनवरचा मोठा बाण','स्क्रीन का बड़ा एरो','Big arrow on screen'],s_road:['रस्त्यावरचे बाण','सड़क के एरो','Arrows on the road'],s_pin:['ठिकाणाची खूण','मंज़िल का निशान','Goal marker'],s_joy:['जॉयस्टिक','जॉयस्टिक','Joystick'],joy:['जॉयस्टिक: वर ढकला म्हणजे पुढे, खाली म्हणजे ब्रेक','जॉयस्टिक: ऊपर धकेलो तो आगे, नीचे तो ब्रेक','Joystick: push up to go, pull down to brake'],toroad:['रस्त्यावर परत','सड़क पर वापस','Back to road'],flipjoy:['हवेत स्टिक खाली ओढा: पलटी!','हवा में स्टिक नीचे खींचो: पलटी!','Pull the stick down in the air to flip!'],s_turn:['नकाशा गाडीसोबत फिरवा','मैप गाड़ी के साथ घुमाओ','Map turns with vehicle'],nfwd:['सरळ चला','सीधे चलो','Go straight'],nleft:['डावीकडे वळा','बाएँ मुड़ो','Turn left'],nright:['उजवीकडे वळा','दाएँ मुड़ो','Turn right'],nback:['मागे वळा','पीछे मुड़ो','Turn around'],nhere:['इथेच थांबा','यहीं रुको','Stop here'],wave:['इकडे! इकडे!','यहाँ! यहाँ!','Over here!'],
   hint:['बाणाच्या मागे चला, प्रवासी घ्या!','तीर के पीछे चलो, सवारी उठाओ!','Follow the arrow to your passenger!'],seated:['प्रवासी बसला! चला:','सवारी बैठी! चलो:','Passenger in! Go to:'],arrived:['पोहोचलो!','पहुँच गए!','Made it!'],late:['वेळ संपली! प्रवासी उतरला','समय खत्म! सवारी उतर गई','Time up! The passenger left'],
   get:['प्रवासी घ्या:','सवारी लो:','Pick up at:'],drop:['येथे सोडा:','यहाँ छोड़ो:','Drop at:'],go:['इथे चला','यहाँ चलो','Your marker'],reached:['ठिकाण आले!','जगह आ गई!','You are here!'],sec:['सेकंद','सेकंड','sec'],m:['मी','मी','m'],
   nogl:['या ब्राउझरमध्ये 3D (WebGL) चालत नाही','इस ब्राउज़र में 3D (WebGL) नहीं चलता','This browser cannot run 3D (WebGL)'],nolib:['गेम लोड झाला नाही, पेज रीलोड करा','गेम लोड नहीं हुआ, पेज रीलोड करें','The game did not load. Reload the page'],
@@ -282,9 +296,9 @@ scene.add(sun,sun.target,hemi,head,head.target);
 let VW=1,VH=1,turned=false;                    // size of the playing area, whichever way it is turned
 function resize(){if(innerWidth>innerHeight)turned=false;VW=turned?innerHeight:innerWidth;VH=turned?innerWidth:innerHeight;app.classList.toggle('turned',turned);app.classList.toggle('land',VH<=500&&VW>=560);app.classList.toggle('narrow',VW<=430);app.style.setProperty('--vw',VW/100+'px');renderer.setPixelRatio(pr);renderer.setSize(VW,VH,false);cam.aspect=VW/VH;cam.updateProjectionMatrix()}
 // Portrait/landscape button: real orientation lock where the browser allows it, otherwise the page turns itself
-async function flip(){if(turned){turned=false;resize();return}
+async function flip(){if(turned){turned=false;resize();stickHome();return}
   if(innerWidth>innerHeight){try{screen.orientation.unlock();if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}if(innerWidth>innerHeight)toast(tx('turn'),2);return}
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape');resize()}catch(e){turned=true;resize()}}
+  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await screen.orientation.lock('landscape');resize()}catch(e){turned=true;resize();stickHome()}}
 addEventListener('resize',resize);resize();
 const solid=new T.MeshLambertMaterial({vertexColors:true}),worldMat=new T.MeshLambertMaterial({vertexColors:true}),glow=new T.MeshBasicMaterial({color:0x35506a});
 const paint=new T.MeshStandardMaterial({vertexColors:true,roughness:.34,metalness:.12,envMapIntensity:.85});   // glossy vehicle paint that reflects the sky
@@ -1008,7 +1022,7 @@ function jumpStep(dt){const q=rampOn(P.x,P.z);let g=q?q.h:0;
     const s=Math.sign(q.b)||1,o=q.r.hw+.32-Math.abs(q.b),X=q.r.uz*s,Z=-q.r.ux*s;P.x+=X*o;P.z+=Z*o;const vn=P.vx*X+P.vz*Z;if(vn<0){P.vx-=vn*X;P.vz-=vn*Z}g=P.y}
   if(P.air){P.airT+=dt;P.vy-=GRAV*dt;P.y+=P.vy*dt;if(P.flipOn)P.flip+=P.flipOn*dt;
     if(P.y<=g){const sl=q?Math.sign(-q.a)*(P.vx*q.r.ux+P.vz*q.r.uz)*R_H/(R_HL-R_TOP):0;landed();P.y=g;P.vy=-99;P.air=false;P.vg=sl}return}
-  const vg=(g-P.y)/dt;if(P.vy>-90&&P.vy-vg>3&&P.vy>1.5){P.air=true;P.airT=0;P.from=[P.x,P.z];P.vy=Math.min(11.5,P.vy*JUMP[P.type]);P.y+=P.vy*dt;P.flip=P.flipOn=0;beep(330,.45,'triangle',.16,990);if(P.type==='bike'&&!P.told&&P.vy>5){P.told=1;toast(tx('fliphint'),1.6,true)}return}
+  const vg=(g-P.y)/dt;if(P.vy>-90&&P.vy-vg>3&&P.vy>1.5){P.air=true;P.airT=0;P.from=[P.x,P.z];P.vy=Math.min(11.5,P.vy*JUMP[P.type]);P.y+=P.vy*dt;P.flip=P.flipOn=0;beep(330,.45,'triangle',.16,990);if(P.type==='bike'&&!P.told&&P.vy>5){P.told=1;toast(tx(SET.joy&&app.classList.contains('touch')?'flipjoy':'fliphint'),1.6,true)}return}
   P.y=g;P.vy=Math.abs(vg)<60?vg:0}
 // the brake in the air turns the bike over once; the speed of the turn is chosen so that it lands on its wheels
 function tryFlip(){if(!P.air||P.type!=='bike'||P.flipOn)return;const left=(P.vy+Math.sqrt(Math.max(0,P.vy*P.vy+2*GRAV*P.y)))/GRAV;if(left<.55)return;P.flipOn=6.2832/(left*.94);beep(520,.3,'triangle',.14,1300)}
@@ -1133,8 +1147,8 @@ const CHEV=30,chev=(()=>{const p=[],q=(a,b,c,d)=>p.push(...a,...b,...c,...a,...c
 // shortest way to a point on a road: tries both ends of the road we are on and of the road it is on
 function findPath(to){const n=near(P.x,P.z,true),e=to.e;if(n.e===e){G.path=[];return}let best=1e9;for(const [s,d0] of [[n.e.a,n.t],[n.e.b,n.e.L-n.t]])for(const [t,d1] of [[e.a,to.t],[e.b,e.L-to.t]]){const q=route(s,t),L=d0+q.len+d1;if(L<best&&q.path.length){best=L;G.path=q.path.map(i=>nodes[i])}}}
 // what the player wants to see; kept in this browser
-const SET={arrow:true,road:true,pin:true,turn:true};try{Object.assign(SET,JSON.parse(localStorage.getItem('shahada-set')||'{}'))}catch(e){}
-function applySet(){$('nav').hidden=!SET.arrow||!!G.ride;chev.visible=chev.visible&&SET.road;ring.visible=G.mode!=='menu'&&SET.pin&&!G.ride;for(const b of app.querySelectorAll('[data-set]'))b.setAttribute('aria-checked',String(!!SET[b.dataset.set]))}
+const SET={joy:true,arrow:true,road:true,pin:true,turn:true};try{Object.assign(SET,JSON.parse(localStorage.getItem('shahada-set')||'{}'))}catch(e){}
+function applySet(){app.classList.toggle('joy',!!SET.joy);stickHome();$('nav').hidden=!SET.arrow||!!G.ride;chev.visible=chev.visible&&SET.road;ring.visible=G.mode!=='menu'&&SET.pin&&!G.ride;for(const b of app.querySelectorAll('[data-set]'))b.setAttribute('aria-checked',String(!!SET[b.dataset.set]))}
 let navA=0,navT=0,navP=null;
 function turnArrow(dt){const h=!SET.arrow||!!G.ride;if($('nav').hidden!==h)$('nav').hidden=h;if(!navP||h)return;const c=cam.getWorldDirection(_v),rel=angDiff(Math.atan2(navP.x-P.x,navP.z-P.z),Math.atan2(c.x,c.z));navA+=angDiff(rel,navA)*(1-Math.exp(-9*dt));$('nava').style.transform=`rotateX(46deg) rotateZ(${(-navA*57.2958).toFixed(1)}deg)`}
 function navStep(dt,to){while(G.path.length&&Math.hypot(G.path[0].x-P.x,G.path[0].z-P.z)<9)G.path.shift();
@@ -1187,7 +1201,7 @@ function updJob(dt){const j=G.job;if(!j)return;updLeaver(dt);P.assist=false;if(G
    const w=j.step===0;waiter.visible=w&&D<260||w&&!!G.way;if(w){const e=j.to.e,o=e.h+1.1;waiter.position.set(j.to.x+e.uz*o,.2,j.to.z-e.ux*o);waiter.rotation.y=Math.atan2(P.x-waiter.position.x,P.z-waiter.position.z);waiter.m.geometry=waiter.g[Math.floor(G.time*4.5)%2];if(D<55&&!j.hi){j.hi=true;say(waiter.position.x,3.3,waiter.position.z,tx('wave'))}}}
   if(j.step===1){j.t-=dt;if(j.t<=0){toast(tx('late'),2.4);speak('fare',2,{f:j.f,delay:.5});beep(300,.5,'sawtooth',.14,120);rideStart(true,true);return}}
   // stop inside the ring: the vehicle brakes by itself there unless the player keeps accelerating
-  if(Math.hypot(P.x-j.to.x,P.z-j.to.z)<9&&!P.dead&&!P.stun&&!P.air){P.assist=!K.gas;if(Math.hypot(P.vx,P.vz)<1.6){jobArrive();return}}
+  if(Math.hypot(P.x-j.to.x,P.z-j.to.z)<9&&!P.dead&&!P.stun&&!P.air){P.assist=!(K.gas>.4);if(Math.hypot(P.vx,P.vz)<1.6){jobArrive();return}}
   G.pathT-=dt;if(G.pathT<=0){G.pathT=.35;findPath(to)}
   navStep(dt,to)}
 
@@ -1196,13 +1210,23 @@ const K={},key={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLef
 addEventListener('keydown',ev=>{if(G.mode!=='play'){if(ev.code==='Escape'&&!$('set').hidden){$('set').hidden=true;return}if(ev.code==='Escape'&&G.mode==='pause')pause(false);if((ev.code==='Escape'||ev.code==='KeyM')&&G.mode==='map')closeMap();return}if(key[ev.code]){K[key[ev.code]]=1;ev.preventDefault()}if(ev.repeat)return;if(ev.code==='KeyH')hornOn();if(ev.code==='KeyC')nextCam();if(ev.code==='KeyT')skip(1);if(ev.code==='KeyR')toRoad();if(ev.code==='KeyF')repair();if(ev.code==='KeyM'){openMap();return}if(ev.code==='Escape'||ev.code==='KeyP')pause(true)});
 addEventListener('keyup',ev=>{if(ev.code==='KeyH')hornOff();if(key[ev.code])K[key[ev.code]]=0});
 for(const id of ['left','right','gas','brake']){const b=$(id),off=()=>{K[id]=0;b.classList.remove('on')};b.addEventListener('pointerdown',ev=>{ev.preventDefault();K[id]=1;b.classList.add('on');try{b.setPointerCapture(ev.pointerId)}catch(_){}});for(const t of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,off)}
+/* the joystick: it comes to wherever the thumb lands on the left side. Up and sideways drive on, down brakes and then reverses, left and right steer a little or a lot. */
+const J={id:null,x:0,y:0,R:54};
+function stickAt(x,y){const z=$('stick'),w=z.clientWidth,h=z.clientHeight;J.x=clamp(x,48,Math.max(48,w-30));J.y=clamp(y,40,Math.max(40,h-44));$('jbase').style.transform=`translate(${J.x}px,${J.y}px)`}
+function stickHome(){J.id=null;const z=$('stick');z.classList.remove('on','gas','brake');$('jknob').style.transform='';stickAt(90,z.clientHeight-94)}
+function stickMove(x,y){let dx=x-J.x,dy=y-J.y;const L=Math.hypot(dx,dy)||1,m=Math.min(1,L/J.R);dx=dx/L*m;dy=dy/L*m;$('jknob').style.transform=`translate(${dx*J.R}px,${dy*J.R}px)`;
+  const up=-dy/(m||1),k=clamp((m-.18)/.6,0,1),ax=Math.abs(dx);K.jx=Math.sign(dx)*Math.pow(clamp((ax-.14)/.76,0,1),1.35);K.gas=up>-.4?k*clamp(.55+up*.9,.3,1):0;K.brake=up<-.55&&k>.05?1:0;const c=$('stick').classList;c.toggle('gas',K.gas>0);c.toggle('brake',!!K.brake)}
+{const z=$('stick'),loc=ev=>{const b=z.getBoundingClientRect();return turned?[ev.clientY-b.top,b.right-ev.clientX]:[ev.clientX-b.left,ev.clientY-b.top]},off=ev=>{if(ev.pointerId!==J.id)return;K.jx=K.gas=K.brake=0;stickHome()};
+ z.addEventListener('pointerdown',ev=>{if(J.id!==null)return;ev.preventDefault();try{z.setPointerCapture(ev.pointerId)}catch(_){}const [x,y]=loc(ev);z.classList.add('on');stickAt(x,y);J.id=ev.pointerId;stickMove(x,y)});
+ z.addEventListener('pointermove',ev=>{if(ev.pointerId===J.id&&G.mode==='play')stickMove(...loc(ev))});
+ for(const t of ['pointerup','pointercancel','lostpointercapture'])z.addEventListener(t,off);addEventListener('resize',()=>{if(J.id===null)stickHome()})}
 addEventListener('contextmenu',ev=>ev.preventDefault());
 function updPlayer(dt){const s=SPEC[P.type],surf=near(P.x,P.z),fly=P.air,off=!fly&&(!surf||surf.d>1.5);if(fly&&K.brake)tryFlip();
   if(P.stun>0){P.stun-=dt;if(P.stun<=0){P.stun=0;P.g.visible=true;toRoad()}}
-  const on=P.stun<=0&&!P.dead&&!P.hold,rq=on&&!fly&&K.gas&&P.y>.05?rampOn(P.x,P.z):null,thr=on&&!fly&&K.gas?1:0,brk=on&&!fly&&K.brake?1:0,st=(K.left?1:0)-(K.right?1:0);
+  const on=P.stun<=0&&!P.dead&&!P.hold,rq=on&&!fly&&K.gas&&P.y>.05?rampOn(P.x,P.z):null,thr=on&&!fly?Math.min(1,+K.gas||0):0,brk=on&&!fly&&K.brake?1:0,st=clamp((K.left?1:0)-(K.right?1:0)-(K.jx||0),-1,1);
   P.steer+=clamp(st-P.steer,-6*dt,6*dt);
   let fx=Math.sin(P.h),fz=Math.cos(P.h),f=P.vx*fx+P.vz*fz,l=P.vx*fz-P.vz*fx;const max=s.max*(off?(P.type==='tractor'?.85:.5):1);
-  if(thr)f+=s.acc*(f<0?2:Math.max(0,1-f/max))*dt;if(brk)f-=(f>.5?34*WEATHER[WX].brake:s.acc*.7*Math.max(0,1+f/9))*dt;
+  if(thr)f+=s.acc*(f<0?2:Math.max(0,1-f/(max*(.35+.65*thr))))*dt;if(brk)f-=(f>.5?34*WEATHER[WX].brake:s.acc*.7*Math.max(0,1+f/9))*dt;
   if(rq&&f>4&&f<27&&(rq.a*(fx*rq.r.ux+fz*rq.r.uz))<0)f+=34*dt;   // a push up the ramp
   if(f>max&&P.y<.05)f-=(f-max)*2*dt;if(!thr&&!brk)f*=Math.exp(-(fly?.05:off?1.5:.55)*dt);if(!on&&!fly)f*=Math.exp(-(P.hold?14:3)*dt);if(P.assist)f-=clamp(f,-30*dt,30*dt);
   P.h+=P.steer*s.turn*clamp(f/9,-1,1)/(1+Math.abs(f)/42)*(fly?.3:K.hand?1.35:1)*dt;
@@ -1291,7 +1315,7 @@ function updHud(dt){drawMap();turnArrow(dt);for(const s of says)if(s.t>0){s.t-=d
 
 /* full-screen map: drag to move, pinch or wheel to zoom, tap to set a route */
 const BM={x:0,z:0,k:.5};const bcv=$('bigcv'),bx=bcv.getContext('2d');
-function openMap(){if(G.mode!=='play')return;G.mode='map';hornOff();for(const k in K)K[k]=0;if(eng)eng.g.gain.value=0;BM.x=P.x;BM.z=P.z;BM.k=clamp(Math.min(VW,VH)/900,.36,.8);$('big').hidden=false;drawBig()}
+function openMap(){if(G.mode!=='play')return;G.mode='map';stickHome();hornOff();for(const k in K)K[k]=0;if(eng)eng.g.gain.value=0;BM.x=P.x;BM.z=P.z;BM.k=clamp(Math.min(VW,VH)/900,.36,.8);$('big').hidden=false;drawBig()}
 function closeMap(){if(G.mode!=='map')return;$('big').hidden=true;G.mode='play';if(shut)shut()}
 function zoomBig(f,cx=VW/2,cy=VH/2){const k=clamp(BM.k*f,.16,2.6),wx=BM.x+(cx-VW/2)/BM.k,wz=BM.z+(cy-VH/2)/BM.k;BM.k=k;BM.x=wx-(cx-VW/2)/k;BM.z=wz-(cy-VH/2)/k;drawBig()}
 function drawBig(){const d=Math.min(devicePixelRatio||1,2),W=VW,H=VH,k=BM.k,c=bx;BM.x=clamp(BM.x,-1300,1350);BM.z=clamp(BM.z,-1600,1650);if(bcv.width!==W*d|0||bcv.height!==H*d|0){bcv.width=W*d;bcv.height=H*d}
@@ -1392,8 +1416,9 @@ let last=0,slow=0,frames=0;
 function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000;last=t;if(G.mode==='pause'||G.mode==='map'||raw<=0)return;const dt=Math.min(raw,.1);
   for(let r=dt;r>1e-5;r-=1/60)step(Math.min(r,1/60));draw(dt);
   if(raw<.5){slow+=raw;if(++frames===90){const a=slow/90;if(a>1/36){if(pr>.8){pr=Math.max(.8,pr*.8);resize()}else if(!NEAR.cut){NEAR.cut=true;for(const s of NEAR){s.rHi*=.6;s.rLo*=.75;s.cHi=Math.ceil(s.cHi*.6)}}else if(sun.castShadow)sun.castShadow=false}frames=slow=0}}}
-function pause(on){hornOff();if(on&&G.mode==='play'){G.mode='pause';$('pause').hidden=false;for(const k in K)K[k]=0;if(eng)eng.g.gain.value=0}else if(!on&&G.mode==='pause'){G.mode='play';$('pause').hidden=true}}
+function pause(on){hornOff();if(on&&G.mode==='play'){stickHome();G.mode='pause';$('pause').hidden=false;for(const k in K)K[k]=0;if(eng)eng.g.gain.value=0}else if(!on&&G.mode==='pause'){G.mode='play';$('pause').hidden=true}}
 function goMenu(){G.mode='menu';for(const k in K)K[k]=0;$('pause').hidden=true;$('hud').hidden=true;$('menu').hidden=false;ring.visible=chev.visible=waiter.visible=rider.visible=leaver.visible=false;G.ride=null;P.hold=P.assist=false;setFare(null);if(P.g.door)P.g.door.visible=false;P.hp=100;P.dead=false;P.stun=0;hornOff();P.g.visible=true;const n=near(4,60,true),e=n.e;place(n.x+e.uz*3,n.z-e.ux*3,Math.atan2(e.ux,e.uz));for(const q of ents)spawn(q,true)}
+for(const b of $('pmore').children){const o=$(b.dataset.for);b.firstElementChild.innerHTML=o.querySelector('svg').innerHTML;b.onclick=()=>{o.click();if(o.id==='breset')pause(false);if(o.id==='bsnd')b.classList.toggle('off',mute)}}
 function start(){initAudio();G.mode='play';G.pts=0;G.lv=1;L.y=L.p=0;G.cash=START_CASH;try{const c=localStorage.getItem('shahada-cash');if(c!==null&&+c>=0)G.cash=+c|0}catch(e){}G.way=null;$('menu').hidden=true;$('hud').hidden=false;newPickup();applySet();toast(tx('hint'),3)}
 const group=(id,items,cur,fn)=>{const el=$(id);items.forEach(([k,html])=>{const b=document.createElement('button');b.innerHTML=html;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>{for(const o of el.children)o.setAttribute('aria-pressed',o===b);fn(k)};el.append(b)})};
 group('vehs',['bike','auto','car','tractor'].map(k=>[k,`<span data-t="${k}"></span><small data-t="${k}_"></small>`]),'auto',setVehicle);
