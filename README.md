@@ -126,7 +126,7 @@ Cause too much trouble and the **traffic police** come after you.
 No install and no build. Download the code and open `index.html`:
 
 ```bash
-git clone https://github.com/TahirMansuri/shahada-ride.git
+git clone https://github.com/TahirMansuri/Shahada-Ride.git
 ```
 
 > [!NOTE]
